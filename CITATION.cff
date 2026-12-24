@@ -1,8 +1,13 @@
 cff-version: 1.2.0
-message: "Для ссылки на программу и данные используйте приведённые ниже сведения."
+title: "Межслойный блок гессиана при смене состояния одного нейрона ReLU"
+message: "При использовании программы укажите версию, на которой выполнены расчёты."
 type: software
 license: Apache-2.0
-title: "Межслойный блок гессиана при смене состояния одного нейрона ReLU"
+version: "1.0.0"
+doi: "10.5281/zenodo.25608173"
+date-released: "2026-12-24"
+repository-code: "https://github.com/edugnome/network-relu-jump"
+url: "https://doi.org/10.5281/zenodo.25608173"
 authors:
   - family-names: Bolshim
     given-names: Maxim

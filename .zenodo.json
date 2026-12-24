@@ -1,6 +1,7 @@
 {
   "title": "Межслойный блок гессиана при смене состояния одного нейрона ReLU",
   "upload_type": "software",
+  "version": "1.0.0",
   "creators": [
     {
       "name": "Bolshim, Maxim",

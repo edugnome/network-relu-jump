@@ -2,6 +2,8 @@
 
 Код и данные к статье «Межслойный блок гессиана при смене состояния одного нейрона ReLU».
 
+[![DOI](https://zenodo.org/badge/github/1510384908.svg)](https://doi.org/10.5281/zenodo.25608172)
+
 **Maxim Bolshim, Alexander Kugaevskikh**
 
 Рукопись подготовлена для журнала [«Интеллектуальные системы. Теория и приложения»](https://intsysmagazine.ru/).
@@ -118,16 +120,20 @@ make typecheck
 
 ## Цитирование
 
-Для цитирования кода и данных:
+Для цитирования кода и данных этой работы используйте [архив версии 1.0.0 на Zenodo](https://doi.org/10.5281/zenodo.25608173):
 
 ```bibtex
 @software{bolshim_relu_jump,
-  title  = {Межслойный блок гессиана при смене состояния одного нейрона ReLU},
-  author = {Bolshim, Maxim and Kugaevskikh, Alexander}
+  title     = {Межслойный блок гессиана при смене состояния одного нейрона ReLU},
+  author    = {Bolshim, Maxim and Kugaevskikh, Alexander},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25608173}
 }
 ```
 
-Сведения об авторах приведены в [CITATION.cff](CITATION.cff). Если ссылаетесь на результаты исследования, укажите статью.
+Данные для цитирования кода есть в [CITATION.cff](CITATION.cff). Если ссылаетесь на результаты исследования, укажите статью.
 
 ## Лицензия
 
