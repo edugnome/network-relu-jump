@@ -7,7 +7,6 @@ reported differences compare independent calculations on the same crossings.
 import argparse
 import math
 from collections import defaultdict
-from itertools import pairwise
 from multiprocessing import get_context
 
 # isort: split
@@ -19,7 +18,7 @@ import torch
 from relu_jump.archive.files import encode, store_new
 from relu_jump.archive.identity import runtime_identity
 from relu_jump.directions import control_summary
-from relu_jump.reporting import paper, verify
+from relu_jump.reporting import paper, population, verify
 from relu_jump.reporting.verify import DATA, require, run_name
 
 from . import matching
@@ -128,7 +127,7 @@ def _run(task):
         report["error"] = str(exc) or type(exc).__name__
 
     else:
-        steps = torch.stack([b[1] - a[1] for a, b in pairwise(states)]).flatten(1)
+        steps = rep.control.window_steps(states)
 
         for rec, row in zip(selected, rows, strict=True):
             eid = rec.event_id
@@ -238,7 +237,7 @@ def main(argv=None):
     )
 
     expected = paper.render(*verify.verify())
-    runs = [r for r in verify.csv_rows(DATA, "runs.csv") if r["series"] in ("2", "3")]
+    runs = population.article_runs()
     if args.run:
         runs = [r for r in runs if run_name(r) in args.run]
         require(len(runs) == len(args.run), "unknown or repeated article run")

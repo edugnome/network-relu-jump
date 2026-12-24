@@ -36,7 +36,7 @@ def test_help_and_default_make_target(tmp_path):
 
     commands = {"measure", "train", "reproduce", "grid", "tables", "smoke"}
     commands.update(["check-formulas", "archive", "verify-data", "check-responses"])
-    commands.add("diagnostic")
+    commands.update(["diagnostic", "compare", "population", "check-population"])
 
     for command in commands:
         assert command in help_text.stdout
@@ -141,6 +141,12 @@ def test_quick_commands_use_standard_library_only():
             assert len(summary["exceptions"]) == 4
             assert summary["residual_over_L"]["count"] == 320
             assert summary["slice_over_abs_alpha"]["count"] == 317
+
+            counts = summary["population"]
+            assert counts["all"]["n"] == 3909 and counts["all"]["R_lt_eta"] == 3468
+            assert counts["selected"]["n"] == 324
+            assert counts["all"]["R_lt_control"] == 2117
+            assert counts["selected"]["R_lt_control"] == 180
 
 
 def test_invalid_run_cannot_start_all_training(tmp_path):

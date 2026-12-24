@@ -196,6 +196,24 @@ class DirectionTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 response.quotient((1, 1), denominator)
 
+    def test_other_steps_keep_order_and_observed_length(self):
+        """Only the crossing step is omitted; both bias and weight increments count."""
+        states = [(None, mat([[i, i * i]])) for i in range(65)]
+        steps = comparisons.window_steps(states)
+        blocks = {"M": (torch.eye(2, dtype=steps.dtype), 0.0)}
+        blocks["E"] = (mat([[0, 1]]), 0.0)
+
+        for index in (0, 29, 63):
+            values, _, _, norms, _, _ = comparisons.other_steps(blocks, steps, index)
+            torch.testing.assert_close(norms, steps[index].norm().expand(63))
+
+            slopes = mat([2 * i + 1 for i in range(64) if i != index])
+            torch.testing.assert_close(values, slopes / (1 + slopes.square()).sqrt())
+
+        states[-1] = states[-2]
+        with self.assertRaisesRegex(ValueError, "nonzero"):
+            comparisons.window_steps(states)
+
     def test_control_images_enclose_direct_response_and_reject_zero(self):
         """Control image bounds enclose direct norms and reject zero directions."""
         B = {"M": (mat([[3, 0], [0, 4]]), 0.1)}

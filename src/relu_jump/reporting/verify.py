@@ -19,7 +19,7 @@ from relu_jump.directions import control_summary, response
 from relu_jump.reporting import series
 
 DATA = Path(__file__).resolve().parents[3] / "results"
-DATA_MANIFEST = "3339f9ec5165f6954551b919ac4701b3bf3ca52c18f8852d650e2d7c2949b088"
+DATA_MANIFEST = "62a194c49d8a663340eef5e98ae46ee5191e3a4336633f550f2006382f42102f"
 
 
 def require(value, message):

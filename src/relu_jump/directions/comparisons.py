@@ -1,4 +1,4 @@
-"""Compare the observed step with four controls of equal length (Table 3).
+"""Compare the observed step with other increments and equal-length random controls.
 
 sphere samples the whole sphere. normal holds the projection of row j onto
 [h; 1] fixed, preserving (Qh + v)[j]. row also fixes the remaining rows,
@@ -84,13 +84,13 @@ def matched(z, d, axis, sl):
     return normal, row, float(residual.norm()), float(residual[sl].norm())
 
 
-def matrices(measured):
+def matrices(intervals):
     """Use CE midpoint matrices with a numerical sensitivity envelope."""
 
     result = {}
 
     for name, field in [("M", "delta_h"), ("G", "delta_g"), ("E", "residual")]:
-        lo, hi = measured["matrix_intervals"][field]
+        lo, hi = intervals[field]
         mat = (lo + hi) / 2
         assert bool(((lo <= mat) & (mat <= hi)).all())
 
@@ -235,9 +235,26 @@ def _geometry_error(ds, d, axis, sl, length, kind, B, max_geom, max_g):
     return max_geom, max_g
 
 
-def _sample_controls(ans, B, d, axis, sl, steps, length):
-    """Draw two independent batches and evaluate the other steps only once."""
-    samples = {"sphere": [], "normal": [], "row": [], "other": [images(B, steps)]}
+def window_steps(states):
+    """Flatten each augmented second-layer increment in chronological order."""
+    steps = torch.stack([state[1].flatten() for state in states]).diff(dim=0)
+    lengths = steps.norm(dim=1)
+
+    if len(steps) != 64 or not bool(((lengths > 0) & torch.isfinite(lengths)).all()):
+        raise ValueError("expected 64 finite nonzero second-layer increments")
+    return steps
+
+
+def other_steps(blocks, steps, index):
+    """Apply the same crossing operators to the other 63 steps at the observed length."""
+    assert len(steps) == 64 and 0 <= index < 64
+    others = torch.cat((steps[:index], steps[index + 1 :]))
+    return images(blocks, rescale(others, float(steps[index].norm())))
+
+
+def _sample_controls(ans, B, d, axis, sl, length):
+    """Draw two independent batches for each of the three random controls."""
+    samples: dict[str, list] = {"sphere": [], "normal": [], "row": []}
     max_geom = max_g = float(0)
 
     for state in ans["seeds"]:
@@ -266,7 +283,7 @@ def compute(r, idx, states, all_steps, point, measured, obs):
     """
 
     assert 0 <= idx < 64 and len(all_steps) == 64
-    B = matrices(measured)
+    B = matrices(measured["matrix_intervals"])
     m = len(point.h_exact)
     j = point.j
     sl = slice(j * (m + 1), (j + 1) * (m + 1))
@@ -283,10 +300,9 @@ def compute(r, idx, states, all_steps, point, measured, obs):
     length = float(d.norm())
     assert length > 0
     ans, R0, eta = _actual_record(r, obs, B, d, axis, sl, length)
-    steps = rescale(torch.cat((all_steps[:idx], all_steps[idx + 1 :])), length)
-    assert len(steps) == 63
 
-    samples = _sample_controls(ans, B, d, axis, sl, steps, length)
+    samples = _sample_controls(ans, B, d, axis, sl, length)
+    samples["other"] = [other_steps(B, all_steps, idx)]
     ans["control"] = {
         kind: describe(v, R0, eta, B, length) for kind, v in samples.items()
     }

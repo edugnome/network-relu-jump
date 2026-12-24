@@ -1,4 +1,4 @@
-"""Reconstruct the event counts and run comparisons in Table 3.
+"""Compare observed errors with control medians within and across training runs.
 
 At fixed step length, the spherical RMS of ||Sξ|| is proportional to ||S||F. Thus
 eta equals RMS(||Eξ||) / RMS(||Mξ||). A small relative error can coexist with an
@@ -148,6 +148,29 @@ def validate_record(row, event, rsp):
             _validate_half(v)
 
 
+def compare_run(pairs):
+    """Compare each step to its control, then subtract the two run medians."""
+    actual, controls = zip(*pairs, strict=True)
+    observed, baseline = median(actual), median(controls)
+    below = sum(x < y for x, y in zip(actual, controls, strict=True))
+
+    stats = dict(R_lt_control=below, median_R=float(observed))
+    stats["median_control"] = float(baseline)
+    stats["control_gap_pp"] = float(100 * (baseline - observed))
+    return stats
+
+
+def compare_runs(runs):
+    """Give each trajectory one vote in the median gap, regardless of event count."""
+    gaps = []
+    events = 0
+
+    for run in runs:
+        events += run["R_lt_control"]
+        gaps.append(run["control_gap_pp"])
+    return events, sum(gap > 0 for gap in gaps), median(gaps)
+
+
 def summarize(entries, kind, direct):
     """Count lower step errors and report the median run gap in percentage points."""
     slots = defaultdict(list)
@@ -155,11 +178,9 @@ def summarize(entries, kind, direct):
         v for v in entries if not direct or v["matrix_status"] == "checked_fp64"
     ]
 
-    n_lower = 0
-
     for v in selected:
         c = v["control"][kind]
-        n_lower += int(v["R_hi"] < c["q50_lo"])
+        need(v["R_hi"] < c["q50_lo"] or v["R_lo"] > c["q50_hi"], "control order")
         slots[v["network"], v["dataset"], v["seed"]].append((v, c))
 
     need(
@@ -167,8 +188,7 @@ def summarize(entries, kind, direct):
         "control population",
     )
 
-    runs_lower = 0
-    differences = []
+    runs = []
 
     for g in slots.values():
         need(10 <= len(g) <= 12 if direct else len(g) == 12, "controls per run")
@@ -176,13 +196,9 @@ def summarize(entries, kind, direct):
         c, d = [median(F(y["q50_" + tag]) for _, y in g) for tag in ("lo", "hi")]
 
         need(b < c or d < a, "ambiguous run medians")
-        runs_lower += int(b < c)
-        # Subtract the two medians within each run.
-        actual = median(F(x["R"]) for x, _ in g)
-        control = median(F(y["q50"]) for _, y in g)
-        differences.append(control - actual)
+        runs.append(compare_run((F(x["R"]), F(y["q50"])) for x, y in g))
 
-    return n_lower, runs_lower, float(100 * median(differences))
+    return compare_runs(runs)
 
 
 def _validate_split(vals, kind):

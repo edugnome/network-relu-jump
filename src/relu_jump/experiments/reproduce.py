@@ -300,7 +300,8 @@ def select(r, states, ids, x):
     accepted, counts = scan_window(r, states, ids, x, stamp, env_sha)
 
     require(counts == WINDOWS[slot]["scan"], slot + ": scan dispositions")
-    return _rank_candidates(r, accepted)
+    candidates, ordered = rank_candidates(r, accepted)
+    return candidates, ordered[:12]
 
 
 def _event_record(segment, ds, r, i, step, provenance):
@@ -320,14 +321,14 @@ def _candidate(eid):
     return location + [eid.fraction.hex(), eid.key]
 
 
-def _rank_candidates(r, accepted):
-    """Return the full ranking and the first twelve records for differentiation."""
+def rank_candidates(r, accepted):
+    """Order detector records and their serialized coordinates by the same rank."""
     ordered = events.rank_for_seed(
         accepted, salt=PROTOCOL["event_salts"][r["series"]], limit=len(accepted)
     )
 
     candidates = [_candidate(eid) for eid in ordered]
-    return candidates, [accepted[eid] for eid in ordered[:12]]
+    return candidates, [accepted[eid] for eid in ordered]
 
 
 def full_coordinate_eta(x, left: State, right: State, rec, label):
@@ -620,7 +621,7 @@ def replay(args):
     require(len(rows) == len(selected) == 12, slot + ": quota")
 
     spectra = []
-    steps = torch.stack([b[1] - a[1] for a, b in pairwise(states)]).flatten(1)
+    steps = control.window_steps(states)
 
     for row, rec in zip(rows, selected, strict=True):
         result = _replay_event(r, row, rec, x, y, states, steps, first)
