@@ -223,6 +223,14 @@ def check_fraction(e):
 
 
 def check_spectrum(e, s, archived):
+    """Authenticate the recorded series 3 spectrum and check both predictions."""
+    if e["series"] == "3":
+        for field in ("alpha", "rho", "residual_sv", "slice_sv"):
+            require(s[field] == archived[field], "archived series 3: " + field)
+    return spectral_errors(e, s)
+
+
+def spectral_errors(e, s):
     """Check absolute spectral deviations from the predicted levels.
 
     The slice uses full axes in series 2 and active axes in series 3. T2 checks
@@ -249,10 +257,6 @@ def check_spectrum(e, s, archived):
         require(finite, "spectrum size or order")
 
     require(len(s["slice_sv"]) == int(e["slice_size"]), "slice size")
-    if ss == "3":
-        for field in ("alpha", "rho", "residual_sv", "slice_sv"):
-            require(s[field] == archived[field], "archived series 3: " + field)
-
     e1 = max(abs(v - (level if i < k else 0)) for i, v in enumerate(s["residual_sv"]))
     e2 = sorted(abs(v - alpha) for v in s["slice_sv"])[k - 3] if k > 2 else None
 

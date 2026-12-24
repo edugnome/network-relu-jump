@@ -17,13 +17,18 @@ export CUDA_VISIBLE_DEVICES :=
 CLI = "$$PYTHON" -B -m relu_jump
 
 .PHONY: help reproduce verify-data tables smoke replay grid preflight train
-.PHONY: formulas test lint typecheck check
+.PHONY: formulas test lint typecheck check compare replay-weights
 
 help:
 	@printf '%s\n' \
 	  'make reproduce                     - четыре таблицы статьи без обучения' \
 	  'make reproduce OUT=runs/report     - сохранить таблицы в новом каталоге' \
 	  'make verify-data                   - проверить погрешности и контрольные выборки'
+
+	@printf '%s\n' \
+	  'make replay-weights OUT=runs/weights - повторить расчёты статьи по готовым весам' \
+	  'make compare INPUTS=inputs OUT=runs/compare - повторить их с обучением' \
+	  'Для одного запуска укажите RUN=A-digits-11001, для параллельных — JOBS=4.'
 
 	@printf '%s\n' \
 	  'make tables OUT=runs/details       - подробные таблицы CSV и TeX' \
@@ -70,6 +75,14 @@ grid:
 
 preflight:
 	@$(CLI) grid preflight --design 3x3 --inputs "$$INPUTS" --out "$${OUT:-runs}/grid.json"
+
+replay-weights:
+	@test -n "$$OUT" || { echo 'Укажите новый каталог OUT' >&2; exit 2; }
+	@$(CLI) compare --weights --output "$$OUT" --jobs "$$JOBS" $${RUN:+--run "$$RUN"}
+
+compare:
+	@test -n "$$OUT" || { echo 'Укажите новый каталог OUT' >&2; exit 2; }
+	@$(CLI) compare --inputs "$$INPUTS" --output "$$OUT" --jobs "$$JOBS" $${RUN:+--run "$$RUN"}
 
 train:
 	@test -n "$$OUT" && test -n "$$RUN" || { echo 'Укажите RUN и новый каталог OUT' >&2; exit 2; }

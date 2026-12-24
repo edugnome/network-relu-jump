@@ -184,14 +184,12 @@ def augmented(layer: torch.nn.Module) -> torch.Tensor:
     return torch.cat((layer.weight.detach(), layer.bias.detach().unsqueeze(1)), dim=1)
 
 
-def train(r, x, y) -> list[State]:
-    """Train all epochs and verify every observed state before event measurement."""
+def train(r, x, y, *, strict: bool = True) -> list[State]:
+    """Train all epochs; strict replay checks each snapshot as it is recorded."""
     seed = int(r["seed"])
     arch = r["network"]
     cfg = PROTOCOL["training"]
 
-    # Reconstruct the run independently of the checkpoint writer and compare
-    # every observed state to the recorded bytes before measuring any event.
     g = torch.Generator().manual_seed(seed)
     model = grid.make_model(arch, seed=seed)
     optimizer = training.adam(model.parameters(), cfg)
@@ -212,7 +210,8 @@ def train(r, x, y) -> list[State]:
 
             if int(r["first_step"]) <= step <= int(r["last_step"]):
                 state = _window_state(model)
-                _check_window_state(r, state, len(states), step)
+                if strict:
+                    _check_window_state(r, state, len(states), step)
                 states.append(state)
 
     require(len(states) == 65, run_name(r) + ": window length")
@@ -226,17 +225,19 @@ def _window_state(model):
     return u, v, head, skip
 
 
+def state_hash(state: State) -> str:
+    """Fingerprint each affine map in order, followed by C's shortcut."""
+    return arrays_sha(*(layer for layer in state if layer is not None))
+
+
 def _check_window_state(r, state, offset, step):
     """Require each native state to match its recorded window-array fingerprint."""
-    u, v, head, skip = state
-    layers = (u, v, head) if skip is None else (u, v, head, skip)
-    matches = arrays_sha(*layers) == WINDOWS[run_name(r)]["states"][offset]
+    matches = state_hash(state) == WINDOWS[run_name(r)]["states"][offset]
 
-    require(
-        matches,
-        f"{run_name(r)}: weights differ at step {step}. "
-        "Check runtime, dataset order and CPU.",
-    )
+    hint = "Check runtime, dataset order and CPU."
+    if r["series"] in ("2", "3"):
+        hint += " For numerical reproduction use compare --inputs."
+    require(matches, f"{run_name(r)}: weights differ at step {step}. {hint}")
 
 
 def _provenance(r, inputs_sha, state_hashes, protocol_sha, source_sha, env_sha):
@@ -250,15 +251,13 @@ def _provenance(r, inputs_sha, state_hashes, protocol_sha, source_sha, env_sha):
     )
 
 
-def select(r, states, ids, x):
-    """Scan all example–step pairs to build the full set of eligible events."""
+def scan_window(r, states, ids, x, stamp, env_sha):
+    """Scan each example–step pair using the identities of the supplied states."""
 
     accepted = {}
     counts: Counter[str] = Counter()
     ds = r["dataset"]
-    slot = run_name(r)
 
-    stamp = WINDOWS[slot]["states"]
     params = SearchTolerances(**PROTOCOL["search"])
     first = int(r["first_step"])
 
@@ -268,7 +267,6 @@ def select(r, states, ids, x):
     inputs_sha = sha(
         json.dumps(PROTOCOL["input_digest_by_dataset"][ds + "/test"]).encode()
     )
-    env_sha = sha(json.dumps(PROTOCOL["runtime"], sort_keys=True).encode())
 
     for offset, (left, right) in enumerate(pairwise(states)):
         step = first + offset
@@ -290,6 +288,16 @@ def select(r, states, ids, x):
             event = _event_record(segment, ds, r, i, step, provenance)
             require(event.event_id not in accepted, "Duplicate event")
             accepted[event.event_id] = event
+
+    return accepted, counts
+
+
+def select(r, states, ids, x):
+    """Recreate the recorded hash order on a bitwise verified trajectory."""
+    slot = run_name(r)
+    stamp = WINDOWS[slot]["states"]
+    env_sha = sha(json.dumps(PROTOCOL["runtime"], sort_keys=True).encode())
+    accepted, counts = scan_window(r, states, ids, x, stamp, env_sha)
 
     require(counts == WINDOWS[slot]["scan"], slot + ": scan dispositions")
     return _rank_candidates(r, accepted)
@@ -449,12 +457,7 @@ def _measure_blocks(point, base, row, key):
     """Recompute admitted blocks, signed archives, and the recorded eta interval."""
     result = meter.measure(point)
     check_admission(result["block_checks"], base)
-    arr = dict(result["matrices"])
-
-    for field, (lo, hi) in result["matrix_intervals"].items():
-        arr["ce_lo." + field] = lo
-        arr["ce_hi." + field] = hi
-    arr.update({"raw_ad." + n: v for n, v in result["ad_candidate"].items()})
+    arr = block_arrays(result)
 
     require(
         {n: arrays_sha(a) for n, a in arr.items()} == base["arrays"],
@@ -476,9 +479,21 @@ def _measure_blocks(point, base, row, key):
     return result, arr
 
 
-def _check_directional_responses(x, left, right, rec, label, arr, row):
-    """Recompute the step-projected residual and its normalization diagnostics."""
-    key = rec.event_id.key
+def block_arrays(result):
+    """Collect measured blocks, interval endpoints and direct AD candidates."""
+    arr = dict(result["matrices"])
+
+    for field, (lo, hi) in result["matrix_intervals"].items():
+        arr["ce_lo." + field] = lo
+        arr["ce_hi." + field] = hi
+    raw = result["ad_candidate"] or {}
+    arr.update({"raw_ad." + n: v for n, v in raw.items()})
+
+    return arr
+
+
+def project_step(x, left, right, rec, label, arr):
+    """Compute the residual projection using the new event's own root and masks."""
 
     def mapping(state):
         """Map native U, V, readout A, and optional R to analysis keys."""
@@ -488,9 +503,15 @@ def _check_directional_responses(x, left, right, rec, label, arr, row):
     left_map, right_map = mapping(left), mapping(right)
     tm = rec.to_dict()["exact_time"]
 
-    f = direction.analyze(
+    return direction.analyze(
         x, left_map, right_map, tm, masks, rec.event_id.neuron, label, arr
     )
+
+
+def _check_directional_responses(x, left, right, rec, label, arr, row):
+    """Check the projection and normalization against the exact record."""
+    key = rec.event_id.key
+    f = project_step(x, left, right, rec, label, arr)
 
     fields = [("f", "fraction"), ("f_lo", "fraction_lo"), ("f_hi", "fraction_hi")]
     fields += [("f_error_bound", "fraction_abs_error_bound"), ("E_action", "e")]
@@ -512,7 +533,7 @@ def _check_vector_responses(left, right, result, row, offset, states, steps, poi
     require(control_record == CONTROLS[key], key + ": directional comparison")
 
 
-def _spectra(x, left, right, rec, label, ss, arr):
+def spectra_at(x, left, right, rec, label, ss, arr):
     """Observe residual and physical bias/weight spectra using the forward reference."""
     key = rec.event_id.key
     alpha, rho, level = reference(x, left, right, rec, label, ss)
@@ -540,6 +561,13 @@ def _spectra(x, left, right, rec, label, ss, arr):
     return result
 
 
+def prepare_point(x, left: State, right: State, rec, label):
+    """Interpolate the readout and optional shortcut at the recovered root."""
+    return compact.prepare(
+        x, *left[:3], *right[:3], rec, label, skip0=left[3], skip1=right[3]
+    )
+
+
 def measure(r, x, label, left: State, right: State, rec, row, states, steps, offset):
     """Measure one selected root, retaining independent full and compact checks."""
 
@@ -556,9 +584,7 @@ def measure(r, x, label, left: State, right: State, rec, row, states, steps, off
             key + ": full-coordinate comparison",
         )
 
-    point = compact.prepare(
-        x, *left[:3], *right[:3], rec, label, skip0=left[3], skip1=right[3]
-    )
+    point = prepare_point(x, left, right, rec, label)
 
     if ss == "1":
         # Compare the high-precision diagnostic ratio with its interval.
@@ -578,7 +604,7 @@ def measure(r, x, label, left: State, right: State, rec, row, states, steps, off
         return None
     error = result["block_checks"]["delta_h"]["max_abs_error_bound"]
     require(error == float(row["delta_h_max_entry_error"]), key + ": delta")
-    return _spectra(x, left, right, rec, label, ss, arr)
+    return spectra_at(x, left, right, rec, label, ss, arr)
 
 
 def replay(args):

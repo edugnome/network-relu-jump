@@ -10,9 +10,10 @@ from typing import Any
 
 import torch
 
-from .files import digest as digest
-from .files import encode as encode
-from .files import store_new as store_new
+from .files import digest, encode, store_new
+
+__all__ = ["digest", "encode", "store_new"]
+__all__ += ["new_directory", "source_hashes", "runtime_identity"]
 
 
 def new_directory(path: Path) -> None:

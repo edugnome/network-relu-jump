@@ -211,9 +211,19 @@ class EventID:
             raise ValueError("fraction must be a strictly interior FP64 value")
         _natural(self.neuron, "neuron")
 
+    def location(self, network: str) -> str:
+        """Identify a crossing across runs of the same training experiment.
+
+        Each eligible example–step pair contains one simple root. Match its
+        neuron in the same run and compare the two root coordinates separately.
+        """
+        s = self.segment
+        run = f"{network}-{s.dataset}-{s.seed}"
+        return f"{run}/{s.split}/{s.example}/{s.step_before}/{self.layer}/{self.neuron}"
+
     @property
     def key(self) -> str:
-        """Hash canonical identity with the binary64 time encoded in hexadecimal."""
+        """Fingerprint the exact recording, including its binary64 root coordinate."""
         data = asdict(self)
         data["fraction"] = self.fraction.hex()
         return hashlib.sha256(_canonical(data)).hexdigest()

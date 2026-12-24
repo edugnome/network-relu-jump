@@ -1,5 +1,6 @@
 * text=auto eol=lf
 /data/** -text
+/data/trajectories.zip binary
 /data/evidence/diagnostic/runs/*.tar.xz binary
 /results/** -text
 /src/relu_jump/config/** -text

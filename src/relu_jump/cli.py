@@ -21,6 +21,7 @@ COMMANDS |= {
     "archive": ("archive.recordings", "verify a full external archive"),
 }
 
+COMMANDS["compare"] = ("experiments.compare", "recompute the fixed article sample")
 LIGHTWEIGHT = ("reproduce", "verify-data", "tables", "diagnostic", "-h", "--help")
 FORMULAS = ("algebra", "bound", "range")
 ERRORS = (OSError, ValueError, TypeError, KeyError, FloatingPointError, ImportError)

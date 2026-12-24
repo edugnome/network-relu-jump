@@ -15,6 +15,14 @@
 
 Для сопоставления событий в разных файлах используйте `event_key`. Запуск задаётся тройкой `network`, `dataset`, `seed`. В каждом запуске события [упорядочивали по хешу](../src/relu_jump/events/detection.py) до вычисления производных и брали первые 12 без последующей замены.
 
+## Веса и примеры для таблиц статьи
+
+В [trajectories.zip](trajectories.zip) хранятся 27 последовательностей параметров, восстановленных повторным обучением. Все 65 состояний каждой сети побайтно сверены по [контрольным суммам](../results/windows.json). На каждый набор данных приходится 40 преобразованных тестовых примеров в порядке [panels.csv](../results/panels.csv) для `panel=2-3`. Там же указаны метки классов.
+
+В каждом файле `<запуск>.f64` последовательно записаны 65 состояний. В каждом состоянии идут матрицы `U`, `V`, `readout` со смещениями в последнем столбце, затем для сети C — матрица прямой связи размера 10 × 64. Файл `<набор>.f64` содержит матрицу признаков размера 40 × 64. Все матрицы записаны по строкам в формате IEEE 754 binary64, младшим байтом вперёд. [Чтение архива](../src/relu_jump/archive/windows.py) · [Команды для пересчёта](../REPRODUCTION.md#пересчёт-на-выборке-статьи).
+
+В отчёте численного повтора `id` обозначает [положение события](../src/relu_jump/events/schema.py) на траектории. `reference_key` связывает его с исходными измерениями, а `event_key` учитывает заново вычисленную координату корня.
+
 ## Почему числа наблюдений различаются
 
 - **Диагностическая серия.** Из 240 отобранных событий первичную проверку точности прошли 45. В остальных 195 случаях [оценка погрешности округления](../src/relu_jump/diagnostics/error_budget.py) при обратном распространении производных превысила допуск на элемент матрицы. В этих записях сохранена причина отказа. [Расчёт с повышенной точностью](../src/relu_jump/diagnostics/multiprecision.py) охватывает [все 240 событий](../results/diagnostic/).
@@ -43,6 +51,6 @@
 
 - E. Alpaydin, C. Kaynak. [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI, 1998, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Файл [digits.csv.gz из scikit-learn](https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/sklearn/datasets/data/digits.csv.gz) разделён на 1 347 обучающих и 450 тестовых примеров по [сохранённым индексам](digits-split.json).
 - H. Xiao, K. Rasul, R. Vollgraf. [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist/tree/master/data/fashion), Zalando, 2017, [уведомление MIT](Fashion-MNIST-MIT.txt).
-- T. Clanuwat и др. [Kuzushiji-MNIST](https://github.com/rois-codh/kmnist), [DOI](https://doi.org/10.20676/00000341). KMNIST Dataset (created by CODH), adapted from Kuzushiji Dataset (created by NIJL and others).
+- T. Clanuwat и др. [Kuzushiji-MNIST](https://github.com/rois-codh/kmnist), [DOI](https://doi.org/10.20676/00000341). KMNIST Dataset (created by CODH), adapted from Kuzushiji Dataset (created by NIJL and others). Преобразованные примеры KMNIST в `kmnist.f64` распространяются на условиях [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Для digits яркости пикселей делили на 16. Для Fashion-MNIST и KMNIST яркости делили на 255, затем усредняли их по областям до размера 8 × 8. [Подготовка признаков](../src/relu_jump/experiments/features.py) · [Имена файлов и размещение](../REPRODUCTION.md#подготовить-изображения).
