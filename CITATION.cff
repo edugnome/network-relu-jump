@@ -3,10 +3,11 @@ title: "Межслойный блок гессиана при смене сос�
 message: "При использовании программы укажите версию, на которой выполнены расчёты."
 type: software
 license: Apache-2.0
-version: "1.2.0"
-doi: "10.5281/zenodo.25608172"
+version: "1.3.0"
+doi: "10.5281/zenodo.25616455"
+date-released: "2026-12-25"
 repository-code: "https://github.com/edugnome/network-relu-jump"
-url: "https://doi.org/10.5281/zenodo.25608172"
+url: "https://doi.org/10.5281/zenodo.25616455"
 authors:
   - family-names: Bolshim
     given-names: Maxim
