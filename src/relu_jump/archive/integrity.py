@@ -30,7 +30,7 @@ from relu_jump.archive.identity import source_hashes
 from relu_jump.events.detection import rank_for_seed
 from relu_jump.events.schema import EventID, SegmentID
 
-SOURCE_SHA = "08d44733a027872bb43c444868033b816d8190f9b009a1067b74dbd2aef2fb8e"
+SOURCE_SHA = "b121646acc9a472a6b4d275507a7231e7bc2e2761bd72a8dfd352e21a50e4f6d"
 
 
 def _need(test: bool, msg: str) -> None:

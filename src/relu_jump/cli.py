@@ -21,7 +21,12 @@ COMMANDS |= {
     "archive": ("archive.recordings", "verify a full external archive"),
 }
 
-COMMANDS["compare"] = ("experiments.compare", "recompute the fixed article sample")
+COMMANDS |= {
+    "compare": ("experiments.compare", "recompute the fixed article sample"),
+    "population": ("experiments.population", "recompute all eligible crossings"),
+    "check-population": ("diagnostics.population_ad", "check error order by AD"),
+}
+
 LIGHTWEIGHT = ("reproduce", "verify-data", "tables", "diagnostic", "-h", "--help")
 FORMULAS = ("algebra", "bound", "range")
 ERRORS = (OSError, ValueError, TypeError, KeyError, FloatingPointError, ImportError)
@@ -72,7 +77,7 @@ def _parser():
     )
 
     commands.add_parser(
-        "verify-data", help="verify spectral deviations and split-sample medians"
+        "verify-data", help="verify error intervals, spectra and control medians"
     )
     _measurement_options(commands)
     _training_options(commands)

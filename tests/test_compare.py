@@ -38,7 +38,7 @@ def test_discrete_identity_and_exact_fingerprint():
     "name", ["A-digits-11001", "B-fashion_mnist-12001", "C-kmnist-13001"]
 )
 def test_recorded_trajectory(name):
-    """All 65 augmented parameter states match S1, including the shortcut for C."""
+    """All 65 parameter states match their records, including the shortcut for C."""
 
     run = next(r for r in rep.csv_rows(rep.DATA, "runs.csv") if rep.run_name(r) == name)
     states, x, labels = windows.load(run, rep.PANELS)
@@ -148,13 +148,13 @@ def test_geometry_changes_stop_measurement(tmp_path, monkeypatch, issue):
     if issue == "shifted":
         observed = crossing(0.5 + 2 * matching.ROOT_ATOL)
 
-    reference = {} if issue == "extra" else {original.event_id: original}
+    reference = [] if issue == "extra" else [original]
     fresh = {} if issue == "missing" else {observed.event_id: observed}
     states, _, _ = windows.load(r, rep.PANELS)
     counts = rep.WINDOWS[RUN]["scan"]
 
     monkeypatch.setattr(matching, "_trained", lambda *a: states)
-    monkeypatch.setattr(matching, "_reference", lambda *a: (reference, [original], []))
+    monkeypatch.setattr(matching, "reference_events", lambda *a: (reference, []))
     monkeypatch.setattr(rep, "scan_window", lambda *a: (fresh, counts))
     report = compare._run((r, tmp_path, tmp_path))
 

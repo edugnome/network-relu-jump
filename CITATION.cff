@@ -3,11 +3,10 @@ title: "Межслойный блок гессиана при смене сос�
 message: "При использовании программы укажите версию, на которой выполнены расчёты."
 type: software
 license: Apache-2.0
-version: "1.1.0"
-doi: "10.5281/zenodo.25610284"
-date-released: "2026-12-24"
+version: "1.2.0"
+doi: "10.5281/zenodo.25608172"
 repository-code: "https://github.com/edugnome/network-relu-jump"
-url: "https://doi.org/10.5281/zenodo.25610284"
+url: "https://doi.org/10.5281/zenodo.25608172"
 authors:
   - family-names: Bolshim
     given-names: Maxim
@@ -19,8 +18,10 @@ authors:
     orcid: https://orcid.org/0000-0002-6676-0518
 abstract: >-
   Code and data for studying the difference of one-sided cross-layer loss Hessian
-  blocks at a single ReLU switch. The experiments compare the generalized
-  Gauss–Newton approximation for the matrix and for its action along a training step.
+  blocks at a single ReLU switch. In 27 training runs, the relative error of the
+  generalized Gauss–Newton approximation was smaller along the training step than
+  for the whole matrix at 3,468 of 3,909 eligible crossings. The comparison with
+  control directions uses 324 crossings selected before differentiation.
 keywords:
   - neural networks
   - ReLU

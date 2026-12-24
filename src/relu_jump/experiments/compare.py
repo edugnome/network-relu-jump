@@ -19,7 +19,7 @@ import torch
 from relu_jump.archive.files import encode, store_new
 from relu_jump.archive.identity import runtime_identity
 from relu_jump.directions import control_summary
-from relu_jump.reporting import paper, verify
+from relu_jump.reporting import paper, population, verify
 from relu_jump.reporting.verify import DATA, require, run_name
 
 from . import matching
@@ -238,7 +238,7 @@ def main(argv=None):
     )
 
     expected = paper.render(*verify.verify())
-    runs = [r for r in verify.csv_rows(DATA, "runs.csv") if r["series"] in ("2", "3")]
+    runs = population.article_runs()
     if args.run:
         runs = [r for r in runs if run_name(r) in args.run]
         require(len(runs) == len(args.run), "unknown or repeated article run")

@@ -1,4 +1,4 @@
-"""Check normalized spectra and split-sample medians from authenticated records.
+"""Check error orderings, normalized spectra and split-sample medians.
 
 Binary64 values become exact fractions before taking deviations. This arithmetic
 is independent of the float-based table check and rounds only the final maxima.
@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as F
 from statistics import median
 
+from relu_jump.reporting import population
 from relu_jump.reporting.verify import DATA, csv_rows, indexed, require, verify_hashes
 
 
@@ -127,7 +128,7 @@ def _control_stability(kind, groups, responses, controls):
 
 
 def check():
-    """Compare rational spectral errors and control medians on the fixed panel.
+    """Summarize both event populations and check spectra and controls on the sample.
 
     Spectral normalization is per event. Control gaps are run-median differences,
     then a median over runs in percentage points; the two halves remain distinct.
@@ -183,6 +184,7 @@ def check():
     for kind in ("sphere", "normal", "row"):
         result["controls"][kind] = _control_stability(kind, groups, responses, controls)
 
+    result["population"] = population.verify()
     return result
 
 

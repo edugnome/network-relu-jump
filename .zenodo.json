@@ -1,7 +1,7 @@
 {
   "title": "Межслойный блок гессиана при смене состояния одного нейрона ReLU",
   "upload_type": "software",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "creators": [
     {
       "name": "Bolshim, Maxim",
@@ -14,7 +14,7 @@
       "orcid": "0000-0002-6676-0518"
     }
   ],
-  "description": "Code and measurements for the cross-layer loss Hessian at a ReLU switch. The comparison of matrix and directional approximation errors covers 324 events in 27 runs on digits, Fashion-MNIST and KMNIST. The 27 trajectories and their test inputs support offline recalculation and numerical comparison after retraining. The separate diagnostic series includes all 1,300 checkpoints from 20 runs, transformed test panels and measurement files.",
+  "description": "Code and measurements for the cross-layer loss Hessian at a ReLU switch in networks trained on digits, Fashion-MNIST and KMNIST. The full-population analysis covers all 3,909 eligible switching events across 27 training runs. Directional approximation errors are smaller than matrix approximation errors in 3,468 events. Interval arithmetic and independent automatic differentiation confirm the ordering in every event. The comparison with control directions and the projection onto the first-layer step use a sample of 324 events. The 27 trajectories and their test inputs support offline recalculation and numerical comparison after retraining. The separate diagnostic series includes all 1,300 checkpoints from 20 runs, transformed test panels and measurement files.",
   "keywords": [
     "Hessian",
     "ReLU",

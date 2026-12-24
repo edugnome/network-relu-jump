@@ -2,8 +2,8 @@
 
 The archived root determines the original hash rank. Once that sample is
 fixed, the run, example, update and switching unit identify a crossing.
-All eligible crossings participate in the geometric comparison, including
-those outside the twelve used for differentiation.
+The interval calculation covers all eligible events. The first twelve
+ranks in each run define the sample for the detailed comparisons.
 """
 
 import torch
@@ -61,7 +61,7 @@ def match(network, reference, observed, report):
     return fresh
 
 
-def _reference(run, states, x, labels, runtime):
+def reference_events(run, states, x, labels, runtime):
     """Recover the original order from the 65 authenticated states."""
     name = run_name(run)
     expected = rep.WINDOWS[name]
@@ -70,17 +70,19 @@ def _reference(run, states, x, labels, runtime):
 
     found, counts = rep.scan_window(run, states, list(x), x, stamps, runtime)
     require(counts == expected["scan"], name + ": reference scan")
-    ranked, sample = rep._rank_candidates(run, found)
+    ranked, ordered = rep.rank_candidates(run, found)
     saved = csv_rows(DATA, "candidates.csv")
 
     rows = [rep._saved_candidate(c) for c in saved if c["run"] == name]
     require(ranked == rows, name + ": reference candidates")
+
+    sample = ordered[:12]
     recorded = [e for e in rep.SELECTED if run_name(e) == name]
     require(len(sample) == len(recorded) == 12, name + ": reference sample")
 
     for rec, row in zip(sample, recorded, strict=True):
         rep._check_event_identity(rec, row, labels[rec.event_id.segment.example])
-    return found, sample, recorded
+    return ordered, recorded
 
 
 def _weight_errors(states, reference):
@@ -119,9 +121,9 @@ def prepare(run, inputs, report):
     network = run["network"]
     reference, x, labels = windows.load(run, rep.PANELS)
     runtime = sha(encode(report["runtime"]))
-    found, sample, recorded = _reference(run, reference, x, labels, runtime)
+    ranked, recorded = reference_events(run, reference, x, labels, runtime)
 
-    states, observed = reference, found
+    states, observed = reference, ranked
     name = run_name(run)
     expected = rep.WINDOWS[name]
     counts = expected["scan"]
@@ -129,9 +131,10 @@ def prepare(run, inputs, report):
     if inputs is not None:
         states = _trained(run, inputs, x, labels)
         stamps = list(map(rep.state_hash, states))
-        observed, counts = rep.scan_window(run, states, list(x), x, stamps, runtime)
+        found, counts = rep.scan_window(run, states, list(x), x, stamps, runtime)
+        observed = list(found.values())
 
-    fresh = match(network, found.values(), observed.values(), report)
+    fresh = match(network, ranked, observed, report)
     report["scan"] = dict(counts)
     report["weight_errors"] = _weight_errors(states, reference)
     report["max_weight_error"] = max(report["weight_errors"])
@@ -141,5 +144,5 @@ def prepare(run, inputs, report):
     require(counts == expected["scan"], name + ": scan dispositions")
     require(report["max_weight_error"] <= WEIGHT_ATOL, name + ": weights")
 
-    selected = [fresh[e.event_id.location(network)] for e in sample]
+    selected = [fresh[e.event_id.location(network)] for e in ranked[:12]]
     return states, x, labels, selected, recorded

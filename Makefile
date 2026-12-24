@@ -18,16 +18,21 @@ CLI = "$$PYTHON" -B -m relu_jump
 
 .PHONY: help reproduce verify-data tables smoke replay grid preflight train
 .PHONY: formulas test lint typecheck check compare replay-weights
+.PHONY: population check-population
 
 help:
 	@printf '%s\n' \
 	  'make reproduce                     - четыре таблицы статьи без обучения' \
 	  'make reproduce OUT=runs/report     - сохранить таблицы в новом каталоге' \
-	  'make verify-data                   - проверить погрешности и контрольные выборки'
+	  'make verify-data                   - проверить ошибки, спектры и контрольные направления'
 
 	@printf '%s\n' \
-	  'make replay-weights OUT=runs/weights - повторить расчёты статьи по готовым весам' \
-	  'make compare INPUTS=inputs OUT=runs/compare - повторить их с обучением' \
+	  'make population OUT=runs/population JOBS=4 - пересчитать интервалы для всех 3909 событий' \
+	  'make check-population              - проверить порядок ошибок автоматическим дифференцированием'
+
+	@printf '%s\n' \
+	  'make replay-weights OUT=runs/weights - пересчитать таблицы по весам' \
+	  'make compare INPUTS=inputs OUT=runs/compare - пересчитать таблицы с обучением' \
 	  'Для одного запуска укажите RUN=A-digits-11001, для параллельных — JOBS=4.'
 
 	@printf '%s\n' \
@@ -75,6 +80,13 @@ grid:
 
 preflight:
 	@$(CLI) grid preflight --design 3x3 --inputs "$$INPUTS" --out "$${OUT:-runs}/grid.json"
+
+population:
+	@test -n "$$OUT" || { echo 'Укажите новый каталог OUT' >&2; exit 2; }
+	@$(CLI) population --output "$$OUT" --jobs "$$JOBS"
+
+check-population:
+	@$(CLI) check-population
 
 replay-weights:
 	@test -n "$$OUT" || { echo 'Укажите новый каталог OUT' >&2; exit 2; }
