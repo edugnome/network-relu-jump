@@ -1,0 +1,136 @@
+{
+  "cells": {
+    "A/digits": {
+      "all_three_coverage": true,
+      "distinct_classes": 10,
+      "distinct_objects": 22,
+      "eligible": 231,
+      "guard_only_refusals": {
+        "backward contraction spacing exceeds absolute path budget": 29
+      },
+      "guard_refused_ratio_min_med_max": [
+        1.107480418643612,
+        1.7614548363788098,
+        3.8143256867076207
+      ],
+      "max_abs_eta_disagreement": 2.070565940925917e-14,
+      "median_of_3_seed_medians": 0.10052329315566798,
+      "overlap_disagreements": [],
+      "paired_agreements": 7,
+      "range_seed_eta_medians": [
+        0.060276750018153795,
+        0.32803098683328935
+      ],
+      "selected": 36,
+      "v1_covered": 7,
+      "v2_covered": 36
+    },
+    "A/fashion_mnist": {
+      "all_three_coverage": true,
+      "distinct_classes": 10,
+      "distinct_objects": 20,
+      "eligible": 272,
+      "guard_only_refusals": {
+        "backward contraction spacing exceeds absolute path budget": 36
+      },
+      "guard_refused_ratio_min_med_max": [
+        1.8310772220481213,
+        8.681730633377182,
+        35.32759145771685
+      ],
+      "max_abs_eta_disagreement": null,
+      "median_of_3_seed_medians": 0.09304504300021654,
+      "overlap_disagreements": [],
+      "paired_agreements": 0,
+      "range_seed_eta_medians": [
+        0.05848098445769308,
+        0.11393387435218556
+      ],
+      "selected": 36,
+      "v1_covered": 0,
+      "v2_covered": 36
+    },
+    "B/digits": {
+      "all_three_coverage": true,
+      "distinct_classes": 9,
+      "distinct_objects": 21,
+      "eligible": 522,
+      "guard_only_refusals": {
+        "backward contraction spacing exceeds absolute path budget": 6
+      },
+      "guard_refused_ratio_min_med_max": [
+        1.0474779492917192,
+        1.3268054814038392,
+        1.5396445993725252
+      ],
+      "max_abs_eta_disagreement": 6.601663660177337e-14,
+      "median_of_3_seed_medians": 0.11183438428347471,
+      "overlap_disagreements": [],
+      "paired_agreements": 30,
+      "range_seed_eta_medians": [
+        0.08192974508614877,
+        0.1187328611523627
+      ],
+      "selected": 36,
+      "v1_covered": 30,
+      "v2_covered": 36
+    },
+    "B/fashion_mnist": {
+      "all_three_coverage": true,
+      "distinct_classes": 9,
+      "distinct_objects": 24,
+      "eligible": 563,
+      "guard_only_refusals": {
+        "backward contraction spacing exceeds absolute path budget": 33
+      },
+      "guard_refused_ratio_min_med_max": [
+        1.0411452486096173,
+        4.090872877337296,
+        11.346377458146792
+      ],
+      "max_abs_eta_disagreement": 1.6653345369377348e-16,
+      "median_of_3_seed_medians": 0.16858452009026542,
+      "overlap_disagreements": [],
+      "paired_agreements": 3,
+      "range_seed_eta_medians": [
+        0.12208033618840153,
+        0.21851949853584018
+      ],
+      "selected": 36,
+      "v1_covered": 3,
+      "v2_covered": 36
+    }
+  },
+  "complete": true,
+  "counts": {
+    "both": 40,
+    "direct": 144,
+    "eligible": 1588,
+    "fallback": 0,
+    "matrix_unresolved": 0,
+    "neither": 0,
+    "new_only": 104,
+    "old_only": 0,
+    "scanned": 30720,
+    "selected": 144,
+    "v1_resolved": 40,
+    "v2_resolved": 144
+  },
+  "coverage_gate_pass": true,
+  "eligible_to_plan_next_phase": true,
+  "id": "8d3f815a7b3e9206751fe711e7d508d972486a4ff7d5fa292639f1d3ad9738b3",
+  "no_overlap_disputes": true,
+  "replay_verified": {
+    "A-digits-11001": "70a50fcb387ba3b3902d58f773f2df56f2758a5ad0fcbbe9b8fff606ce5b853e",
+    "A-fashion_mnist-12001": "e5231fee0baac3abd1831468c270a33f85a0cc0b6979acf0a72ca79a64ffc29c",
+    "B-digits-11001": "ac3d5e34c0478c8870b260dfe4e141a9d9e1336bc0833299c89107fac26cb5c2",
+    "B-fashion_mnist-12001": "fef0e5fff6fd866c220f84df725db0f00030065e3adce31a278e525b626a6fc7"
+  },
+  "scope": "technical calibration only, not H1",
+  "v1_guard_dominant_counts": {
+    "ZUV": 104
+  },
+  "v1_guard_terms_actually_over_cutoff": {
+    "ZUV": 104
+  }
+}

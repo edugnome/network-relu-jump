@@ -1,0 +1,129 @@
+{
+  "mode": "spectrum_transfer_calibration_only",
+  "grid_sha256": "02710694f64bbd9b2d2efe4de2746f8393738f01b621e2a9888edc12244fd654",
+  "parent_cal2_binding": "8d3f815a7b3e9206751fe711e7d508d972486a4ff7d5fa292639f1d3ad9738b3",
+  "parent_decision_sha256": "3ceb538a4d2bb653703ac59cc016403017038ffe29e5a3c7d7c40a4f22f1c71e",
+  "selection_salt": "hesse-relu-v2-coverage-calibration-01",
+  "fit_slots": [
+    {
+      "cell_id": "C/digits",
+      "id": "grid-v2/C/digits/calibration/11001",
+      "pair_id": "grid-v2/digits/calibration/11001",
+      "phase": "calibration",
+      "seed": 11001
+    },
+    {
+      "cell_id": "C/digits",
+      "id": "grid-v2/C/digits/calibration/11002",
+      "pair_id": "grid-v2/digits/calibration/11002",
+      "phase": "calibration",
+      "seed": 11002
+    },
+    {
+      "cell_id": "C/digits",
+      "id": "grid-v2/C/digits/calibration/11003",
+      "pair_id": "grid-v2/digits/calibration/11003",
+      "phase": "calibration",
+      "seed": 11003
+    },
+    {
+      "cell_id": "C/fashion_mnist",
+      "id": "grid-v2/C/fashion_mnist/calibration/12001",
+      "pair_id": "grid-v2/fashion_mnist/calibration/12001",
+      "phase": "calibration",
+      "seed": 12001
+    },
+    {
+      "cell_id": "C/fashion_mnist",
+      "id": "grid-v2/C/fashion_mnist/calibration/12002",
+      "pair_id": "grid-v2/fashion_mnist/calibration/12002",
+      "phase": "calibration",
+      "seed": 12002
+    },
+    {
+      "cell_id": "C/fashion_mnist",
+      "id": "grid-v2/C/fashion_mnist/calibration/12003",
+      "pair_id": "grid-v2/fashion_mnist/calibration/12003",
+      "phase": "calibration",
+      "seed": 12003
+    },
+    {
+      "cell_id": "A/kmnist",
+      "id": "grid-v2/A/kmnist/calibration/13001",
+      "pair_id": "grid-v2/kmnist/calibration/13001",
+      "phase": "calibration",
+      "seed": 13001
+    },
+    {
+      "cell_id": "A/kmnist",
+      "id": "grid-v2/A/kmnist/calibration/13002",
+      "pair_id": "grid-v2/kmnist/calibration/13002",
+      "phase": "calibration",
+      "seed": 13002
+    },
+    {
+      "cell_id": "A/kmnist",
+      "id": "grid-v2/A/kmnist/calibration/13003",
+      "pair_id": "grid-v2/kmnist/calibration/13003",
+      "phase": "calibration",
+      "seed": 13003
+    },
+    {
+      "cell_id": "B/kmnist",
+      "id": "grid-v2/B/kmnist/calibration/13001",
+      "pair_id": "grid-v2/kmnist/calibration/13001",
+      "phase": "calibration",
+      "seed": 13001
+    },
+    {
+      "cell_id": "B/kmnist",
+      "id": "grid-v2/B/kmnist/calibration/13002",
+      "pair_id": "grid-v2/kmnist/calibration/13002",
+      "phase": "calibration",
+      "seed": 13002
+    },
+    {
+      "cell_id": "B/kmnist",
+      "id": "grid-v2/B/kmnist/calibration/13003",
+      "pair_id": "grid-v2/kmnist/calibration/13003",
+      "phase": "calibration",
+      "seed": 13003
+    },
+    {
+      "cell_id": "C/kmnist",
+      "id": "grid-v2/C/kmnist/calibration/13001",
+      "pair_id": "grid-v2/kmnist/calibration/13001",
+      "phase": "calibration",
+      "seed": 13001
+    },
+    {
+      "cell_id": "C/kmnist",
+      "id": "grid-v2/C/kmnist/calibration/13002",
+      "pair_id": "grid-v2/kmnist/calibration/13002",
+      "phase": "calibration",
+      "seed": 13002
+    },
+    {
+      "cell_id": "C/kmnist",
+      "id": "grid-v2/C/kmnist/calibration/13003",
+      "pair_id": "grid-v2/kmnist/calibration/13003",
+      "phase": "calibration",
+      "seed": 13003
+    }
+  ],
+  "confirmation_fits": 0,
+  "epochs": 30,
+  "after_epochs": 20,
+  "steps": 64,
+  "panel": 40,
+  "cap": 12,
+  "minimum_resolved": 11,
+  "minimum_direct": 11,
+  "minimum_nonvacuous_t2_per_cell": 1,
+  "require_all_direct_laws": true,
+  "matrix_svd_atol": 1e-09,
+  "matrix_svd_rtol": 1e-07,
+  "replay_seed_indices": [
+    1
+  ]
+}

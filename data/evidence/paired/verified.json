@@ -1,0 +1,591 @@
+{
+  "all_cells_pass_coverage": true,
+  "binding": "8d3f815a7b3e9206751fe711e7d508d972486a4ff7d5fa292639f1d3ad9738b3",
+  "calibration_only": true,
+  "cells": {
+    "A/digits": {
+      "all_three_seeds_pass": true,
+      "both": 7,
+      "comparison_status_counts": {
+        "agree": 7,
+        "unavailable": 29
+      },
+      "completed_seeds": 3,
+      "coverage_pass": 3,
+      "direct": 36,
+      "eligible": 231,
+      "fallback": 0,
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 29,
+      "old_only": 0,
+      "overlap_disagreements": [],
+      "per_seed_old": [
+        4,
+        0,
+        3
+      ],
+      "per_seed_v2": [
+        12,
+        12,
+        12
+      ],
+      "scanned": 7680,
+      "selected": 36,
+      "v1_guard_terms": {
+        "ZUV": 29
+      },
+      "v1_resolved": 7,
+      "v2_resolved": 36,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    "A/fashion_mnist": {
+      "all_three_seeds_pass": true,
+      "both": 0,
+      "comparison_status_counts": {
+        "unavailable": 36
+      },
+      "completed_seeds": 3,
+      "coverage_pass": 3,
+      "direct": 36,
+      "eligible": 272,
+      "fallback": 0,
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 36,
+      "old_only": 0,
+      "overlap_disagreements": [],
+      "per_seed_old": [
+        0,
+        0,
+        0
+      ],
+      "per_seed_v2": [
+        12,
+        12,
+        12
+      ],
+      "scanned": 7680,
+      "selected": 36,
+      "v1_guard_terms": {
+        "ZUV": 36
+      },
+      "v1_resolved": 0,
+      "v2_resolved": 36,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    "B/digits": {
+      "all_three_seeds_pass": true,
+      "both": 30,
+      "comparison_status_counts": {
+        "agree": 30,
+        "unavailable": 6
+      },
+      "completed_seeds": 3,
+      "coverage_pass": 3,
+      "direct": 36,
+      "eligible": 522,
+      "fallback": 0,
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 6,
+      "old_only": 0,
+      "overlap_disagreements": [],
+      "per_seed_old": [
+        7,
+        11,
+        12
+      ],
+      "per_seed_v2": [
+        12,
+        12,
+        12
+      ],
+      "scanned": 7680,
+      "selected": 36,
+      "v1_guard_terms": {
+        "ZUV": 6
+      },
+      "v1_resolved": 30,
+      "v2_resolved": 36,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    "B/fashion_mnist": {
+      "all_three_seeds_pass": true,
+      "both": 3,
+      "comparison_status_counts": {
+        "agree": 3,
+        "unavailable": 33
+      },
+      "completed_seeds": 3,
+      "coverage_pass": 3,
+      "direct": 36,
+      "eligible": 563,
+      "fallback": 0,
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 33,
+      "old_only": 0,
+      "overlap_disagreements": [],
+      "per_seed_old": [
+        2,
+        0,
+        1
+      ],
+      "per_seed_v2": [
+        12,
+        12,
+        12
+      ],
+      "scanned": 7680,
+      "selected": 36,
+      "v1_guard_terms": {
+        "ZUV": 33
+      },
+      "v1_resolved": 3,
+      "v2_resolved": 36,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    }
+  },
+  "complete": true,
+  "failures": [],
+  "overlap_disagreements": [],
+  "seed_manifest_sha256": {
+    "A-digits-11001": "70a50fcb387ba3b3902d58f773f2df56f2758a5ad0fcbbe9b8fff606ce5b853e",
+    "A-digits-11002": "3c0292bbad8c566bdcba2d14101535bd7d3c96ab1d18c868a2e3f93260423442",
+    "A-digits-11003": "af8b7b2c28d03a3d6cea953d87847f0a1e6e337760865d609b4f596b181ecdfe",
+    "A-fashion_mnist-12001": "e5231fee0baac3abd1831468c270a33f85a0cc0b6979acf0a72ca79a64ffc29c",
+    "A-fashion_mnist-12002": "929df488ac6de3dfdb802f78d17e914112c3ada1c5231e6b0a6c00bb37bb866b",
+    "A-fashion_mnist-12003": "af31ec3c446d987262f3e26a0154408e17fcb66a144dc74408ce8bf7741b664d",
+    "B-digits-11001": "ac3d5e34c0478c8870b260dfe4e141a9d9e1336bc0833299c89107fac26cb5c2",
+    "B-digits-11002": "50c1e6b4d6b170cea5d2ffac5f3ab866ade0454ad2b0312b0b2e2f09b3298d1d",
+    "B-digits-11003": "8daa1f6981c9a75b1a0c355c4880e5f70cd727f89d8fad1b72319376b402cb8e",
+    "B-fashion_mnist-12001": "fef0e5fff6fd866c220f84df725db0f00030065e3adce31a278e525b626a6fc7",
+    "B-fashion_mnist-12002": "77f798316eeb7f0b33d01b68da9c68bcc697f873071522c6b354d49e03002510",
+    "B-fashion_mnist-12003": "f1876cf33fed6f5ed3210df6e09c5c65fb7a36f17324a453fe7f3d72f12af2ad"
+  },
+  "seeds": [
+    {
+      "agreement": {
+        "agree": 4,
+        "unavailable": 8
+      },
+      "architecture": "A",
+      "both": 4,
+      "cell": "A/digits",
+      "coverage_pass": true,
+      "dataset": "digits",
+      "descriptive_eta_median": 0.060276750018153795,
+      "direct": 12,
+      "distinct_classes": 5,
+      "distinct_examples": 9,
+      "eligible": 76,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 8
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 8,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 8,
+        "none": 4
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 11001,
+      "selected": 12,
+      "v1_resolved": 4,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "unavailable": 12
+      },
+      "architecture": "A",
+      "both": 0,
+      "cell": "A/digits",
+      "coverage_pass": true,
+      "dataset": "digits",
+      "descriptive_eta_median": 0.32803098683328935,
+      "direct": 12,
+      "distinct_classes": 6,
+      "distinct_examples": 7,
+      "eligible": 71,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 12
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 12,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 12
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 11002,
+      "selected": 12,
+      "v1_resolved": 0,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "agree": 3,
+        "unavailable": 9
+      },
+      "architecture": "A",
+      "both": 3,
+      "cell": "A/digits",
+      "coverage_pass": true,
+      "dataset": "digits",
+      "descriptive_eta_median": 0.10052329315566798,
+      "direct": 12,
+      "distinct_classes": 7,
+      "distinct_examples": 9,
+      "eligible": 84,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 9
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 9,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 9,
+        "none": 3
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 11003,
+      "selected": 12,
+      "v1_resolved": 3,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "agree": 7,
+        "unavailable": 5
+      },
+      "architecture": "B",
+      "both": 7,
+      "cell": "B/digits",
+      "coverage_pass": true,
+      "dataset": "digits",
+      "descriptive_eta_median": 0.08192974508614877,
+      "direct": 12,
+      "distinct_classes": 8,
+      "distinct_examples": 10,
+      "eligible": 121,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 5
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 5,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 5,
+        "none": 7
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 11001,
+      "selected": 12,
+      "v1_resolved": 7,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "agree": 11,
+        "unavailable": 1
+      },
+      "architecture": "B",
+      "both": 11,
+      "cell": "B/digits",
+      "coverage_pass": true,
+      "dataset": "digits",
+      "descriptive_eta_median": 0.11183438428347471,
+      "direct": 12,
+      "distinct_classes": 6,
+      "distinct_examples": 10,
+      "eligible": 211,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 1
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 1,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 1,
+        "none": 11
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 11002,
+      "selected": 12,
+      "v1_resolved": 11,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "agree": 12
+      },
+      "architecture": "B",
+      "both": 12,
+      "cell": "B/digits",
+      "coverage_pass": true,
+      "dataset": "digits",
+      "descriptive_eta_median": 0.1187328611523627,
+      "direct": 12,
+      "distinct_classes": 5,
+      "distinct_examples": 8,
+      "eligible": 190,
+      "fallback": 0,
+      "guard_terms": {},
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 0,
+      "old_only": 0,
+      "old_reasons": {
+        "none": 12
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 11003,
+      "selected": 12,
+      "v1_resolved": 12,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "unavailable": 12
+      },
+      "architecture": "A",
+      "both": 0,
+      "cell": "A/fashion_mnist",
+      "coverage_pass": true,
+      "dataset": "fashion_mnist",
+      "descriptive_eta_median": 0.11393387435218556,
+      "direct": 12,
+      "distinct_classes": 8,
+      "distinct_examples": 10,
+      "eligible": 72,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 12
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 12,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 12
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 12001,
+      "selected": 12,
+      "v1_resolved": 0,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "unavailable": 12
+      },
+      "architecture": "A",
+      "both": 0,
+      "cell": "A/fashion_mnist",
+      "coverage_pass": true,
+      "dataset": "fashion_mnist",
+      "descriptive_eta_median": 0.09304504300021654,
+      "direct": 12,
+      "distinct_classes": 6,
+      "distinct_examples": 9,
+      "eligible": 105,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 12
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 12,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 12
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 12002,
+      "selected": 12,
+      "v1_resolved": 0,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "unavailable": 12
+      },
+      "architecture": "A",
+      "both": 0,
+      "cell": "A/fashion_mnist",
+      "coverage_pass": true,
+      "dataset": "fashion_mnist",
+      "descriptive_eta_median": 0.05848098445769308,
+      "direct": 12,
+      "distinct_classes": 6,
+      "distinct_examples": 8,
+      "eligible": 95,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 12
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 12,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 12
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 12003,
+      "selected": 12,
+      "v1_resolved": 0,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "agree": 2,
+        "unavailable": 10
+      },
+      "architecture": "B",
+      "both": 2,
+      "cell": "B/fashion_mnist",
+      "coverage_pass": true,
+      "dataset": "fashion_mnist",
+      "descriptive_eta_median": 0.16858452009026542,
+      "direct": 12,
+      "distinct_classes": 6,
+      "distinct_examples": 10,
+      "eligible": 159,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 10
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 10,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 10,
+        "none": 2
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 12001,
+      "selected": 12,
+      "v1_resolved": 2,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "unavailable": 12
+      },
+      "architecture": "B",
+      "both": 0,
+      "cell": "B/fashion_mnist",
+      "coverage_pass": true,
+      "dataset": "fashion_mnist",
+      "descriptive_eta_median": 0.12208033618840153,
+      "direct": 12,
+      "distinct_classes": 7,
+      "distinct_examples": 11,
+      "eligible": 249,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 12
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 12,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 12
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 12002,
+      "selected": 12,
+      "v1_resolved": 0,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    },
+    {
+      "agreement": {
+        "agree": 1,
+        "unavailable": 11
+      },
+      "architecture": "B",
+      "both": 1,
+      "cell": "B/fashion_mnist",
+      "coverage_pass": true,
+      "dataset": "fashion_mnist",
+      "descriptive_eta_median": 0.21851949853584018,
+      "direct": 12,
+      "distinct_classes": 7,
+      "distinct_examples": 11,
+      "eligible": 155,
+      "fallback": 0,
+      "guard_terms": {
+        "ZUV": 11
+      },
+      "matrix_unresolved": 0,
+      "neither": 0,
+      "new_only": 11,
+      "old_only": 0,
+      "old_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 11,
+        "none": 1
+      },
+      "overlap_disagreements": [],
+      "scanned": 2560,
+      "seed": 12003,
+      "selected": 12,
+      "v1_resolved": 1,
+      "v2_resolved": 12,
+      "v2_undefined": 0,
+      "v2_unresolved": 0
+    }
+  ]
+}

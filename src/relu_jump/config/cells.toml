@@ -1,0 +1,51 @@
+status = "preflight_only"
+primary_candidate = "A/digits"
+panel_salt = "relu-jump-v2-preflight-panel-01"
+
+[architectures.A]
+widths = [64, 12, 8, 10]
+has_skip = false
+
+[architectures.B]
+widths = [64, 24, 16, 10]
+has_skip = false
+
+[architectures.C]
+widths = [64, 24, 16, 10]
+has_skip = true
+
+[designs.2x2]
+architectures = ["A", "B"]
+datasets = ["digits", "fashion_mnist"]
+
+[designs.3x3]
+architectures = ["A", "B", "C"]
+datasets = ["digits", "fashion_mnist", "kmnist"]
+
+[datasets.digits]
+calibration = [11001, 11002, 11003]
+confirmation_reservation = [11101, 11102, 11103, 11104, 11105, 11106, 11107, 11108, 11109, 11110, 11111, 11112, 11113, 11114, 11115, 11116, 11117, 11118, 11119, 11120]
+
+[datasets.fashion_mnist]
+calibration = [12001, 12002, 12003]
+confirmation_reservation = [12101, 12102, 12103, 12104, 12105, 12106, 12107, 12108, 12109, 12110, 12111, 12112, 12113, 12114, 12115, 12116, 12117, 12118, 12119, 12120]
+
+[datasets.kmnist]
+calibration = [13001, 13002, 13003]
+confirmation_reservation = [13101, 13102, 13103, 13104, 13105, 13106, 13107, 13108, 13109, 13110, 13111, 13112, 13113, 13114, 13115, 13116, 13117, 13118, 13119, 13120]
+
+[sources.digits]
+"digits.csv.gz" = ["09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22", "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"]
+"digits-split.json" = "4423325ed4c00cd4504d8e4072dc867502a823391f2fbd3e480a7c2e40a125bc"
+
+[sources.fashion_mnist]
+"train-images-idx3-ubyte.gz" = ["3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84", "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888"]
+"train-labels-idx1-ubyte.gz" = ["a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845", "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9"]
+"t10k-images-idx3-ubyte.gz" = ["346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073", "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b"]
+"t10k-labels-idx1-ubyte.gz" = ["67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5", "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"]
+
+[sources.kmnist]
+"train-images-idx3-ubyte.gz" = ["51467d22d8cc72929e2a028a0428f2086b092bb31cfb79c69cc0a90ce135fde4", "7112ba9ec422d98de4885262d4a4dff14cc4fefb81c11ace8bf563a8255df5c3"]
+"train-labels-idx1-ubyte.gz" = ["e38f9ebcd0f3ebcdec7fc8eabdcdaef93bb0df8ea12bee65224341c8183d8e17", "2a16eeae62da984b8bd24fa32e31d47291f01dac3fe84d5594f304f71e7d374b"]
+"t10k-images-idx3-ubyte.gz" = ["edd7a857845ad6bb1d0ba43fe7e794d164fe2dce499a1694695a792adfac43c5", "76fbd229ce87db80dd281af5e6670de4ad0e42fb30a7bd643972994c47c1f42e"]
+"t10k-labels-idx1-ubyte.gz" = ["20bb9a0ef54c7db3efc55a92eef5582c109615df22683c380526788f98e42a1c", "a11dc742be8e781a40a92f53d6a4957e7b7d36df2faa097659131ebfd8fd60c6"]

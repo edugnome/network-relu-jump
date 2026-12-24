@@ -1,0 +1,28 @@
+mode = "synthetic_smoke"
+phase = "pilot"
+protocol_status = "fixed"
+source_root = "../../.."
+protocol_path = "src/relu_jump/config/protocol.md"
+loss = "cross_entropy"
+dtype = "float64"
+device = "cpu"
+cases = ["nonzero_residual", "admissible_zero_residual", "two_internal_roots", "irrational_changing_head", "backward_cancellation", "ce_predictor_refusal"]
+
+[selection]
+hash_salt = "synthetic-controls"
+max_per_seed = 5  # one quota across all class labels of this dataset/split/seed
+
+[search]
+time_atol = 1e-12
+value_atol = 1e-12
+probe_levels = 3
+
+[measurement]
+matrix_atol = 1e-9
+matrix_rtol = 1e-7
+svd_atol = 1e-9
+svd_rtol = 1e-7
+rank_atol = 1e-10
+rank_rtol = 1e-8
+denominator_atol = 1e-10
+denominator_rtol = 1e-8

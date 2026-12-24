@@ -1,0 +1,110 @@
+{
+  "binding": "a2d563c47e9297ac9ddc7885bbf89f2b4bbf543e0928316064d39d709de25075",
+  "cohorts": {
+    "digits": {
+      "T1": {
+        "pass": 11,
+        "unresolved": 109
+      },
+      "T2": {
+        "pass": 31,
+        "unresolved": 89
+      },
+      "above_threshold_seed_medians": 3,
+      "counts": {
+        "eligible": 648,
+        "eta_resolved": 38,
+        "eta_unresolved": 82,
+        "measured": 38,
+        "scanned": 20480,
+        "selected": 120
+      },
+      "defined_seed_medians": 6,
+      "eta_range_resolved_only": [
+        0.05060311488107718,
+        0.6985972521058117
+      ],
+      "nonmeasurement_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 82
+      },
+      "operator_error_f_range": [
+        9.745768463558885e-16,
+        2.123306975744216e-14
+      ],
+      "resolved_observations_above_1": 0,
+      "verdict": "insufficient_data"
+    },
+    "fashion_mnist": {
+      "T1": {
+        "pass": 1,
+        "unresolved": 119
+      },
+      "T2": {
+        "pass": 7,
+        "unresolved": 113
+      },
+      "above_threshold_seed_medians": 3,
+      "counts": {
+        "eligible": 1675,
+        "eta_resolved": 7,
+        "eta_unresolved": 113,
+        "measured": 7,
+        "scanned": 20480,
+        "selected": 120
+      },
+      "defined_seed_medians": 5,
+      "eta_range_resolved_only": [
+        0.04885741409264923,
+        0.20708009526889073
+      ],
+      "nonmeasurement_reasons": {
+        "backward contraction spacing exceeds absolute path budget": 113
+      },
+      "operator_error_f_range": [
+        2.1886520161700557e-15,
+        8.687127184561118e-15
+      ],
+      "resolved_observations_above_1": 0,
+      "verdict": "insufficient_data"
+    }
+  },
+  "first_t1_pass_by_seed_then_rank": {
+    "digits": {
+      "k": 10,
+      "key": "4217ce7c48c788294d5021f537db5d818dcf1def5d89ed250ad9e14a7d335deb",
+      "scale": 0.7237302202519932,
+      "seed": 101,
+      "signed_error_f": 1.3302787482699061e-14
+    },
+    "fashion_mnist": {
+      "k": 11,
+      "key": "4fc2bb124c674974dedcdcfea4ffb6d9db0c613ce427e35e98589f023211be55",
+      "scale": 1.6122806458171468,
+      "seed": 208,
+      "signed_error_f": 6.4269817789363795e-15
+    }
+  },
+  "seed_manifests": {
+    "digits-101": "8c03fc580b7338e702ad85e1ccf29cf2ee5d168ec82b4eb3c180381574e43806",
+    "digits-102": "13ce052cdf0938870fddcec63a0fde922bd053ba8cf21b8006124f9959e62fac",
+    "digits-103": "a6c446ef6679f5d52c1eb3ff8829108039b8c413b2bd20886707cc8159617490",
+    "digits-104": "e7b90f22108eb4dee27fd999fe2932e47024dc08a300ceffd8ca8f2f24722004",
+    "digits-105": "01d4015f1121d4c6cac1d9c6a72099117177d62f47d2ba0800ae0eef6fb7f5d8",
+    "digits-106": "276d6eef05e3c2e94b60fd1bac20e54f2a17a8c194fbc2ee26f36df1f792b2c9",
+    "digits-107": "c460c531cc3a9c09c94ee28c1d6bf3774edf0ca171b49db0fb4c4719ff833d3c",
+    "digits-108": "8eb2ecc77c80ae4b8b459e77325fcd8e5b86b17b99085e03ed2b79f8803427a2",
+    "digits-109": "190187622a8e71a594a9e79c090a37df00dcf410cc7dc62cfb276b6b87d877f3",
+    "digits-110": "8e8ca0ebeec8df4d60e33706738839684f820d8cf02fd9ba6917b3e67ef32d11",
+    "fashion_mnist-201": "b335894d508d76275244b1077667342498d066db73530e956da7916726925c4c",
+    "fashion_mnist-202": "5ef27b0292fc2b118cfd4a86054a78af9e2ce0eab20403870bbf665aa9e5f52b",
+    "fashion_mnist-203": "0817f799153d03a91f57e5ee820b6dc95cecb6bbb38a51802980f09976ce469c",
+    "fashion_mnist-204": "7353a9f421a64fdfaac91cb32e331eb63c4c18fcc981ca14a7e02064b7616aa4",
+    "fashion_mnist-205": "45a4b30988c0fe2d25fb164ed698c0fa9ce07fa614d67b25a8b84ce4e8b8f20f",
+    "fashion_mnist-206": "d218adae58de06bc392d26e93a0ff539d207011c4c44a266ea53be37c20b6aca",
+    "fashion_mnist-207": "8afcfd8bc34d9a868d82378d32f14249c3678eb94a348a27d60e47d6d6446ab3",
+    "fashion_mnist-208": "0e2c30759dd79631436db4f14576d8e75ba713a5ccc338fef310384590cdd6b1",
+    "fashion_mnist-209": "1e5c367ea7c39811128e8b9514861ff83efb99143cbb2047f08c8611ade43fc5",
+    "fashion_mnist-210": "897de357c03169174aed3adada83f34ebf54f7fea2f9c88f621659fe11e6d782"
+  },
+  "verified_files": 1525
+}

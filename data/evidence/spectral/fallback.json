@@ -1,0 +1,52 @@
+{
+  "mode": "descriptive_only",
+  "binding": "d9ad2efe25549cd2271d830fa176a08376482cac96906e3b0aa854f60fc73eec",
+  "matrix_mismatch": "signed_frobenius_ok on residual only",
+  "registered_relative_tolerance": 1e-09,
+  "events": [
+    {
+      "cell": "C/digits",
+      "seed": 11002,
+      "rank": 6,
+      "k": 18,
+      "event_key": "87b1537f7c60ced874d5e09a2780af51384f055948ceb396ec6174013348a94b",
+      "eta": 0.12791739745373465,
+      "candidate_eta": 0.12791739744317202,
+      "abs_eta_difference": 1.0562634100708124e-11,
+      "relative_signed_error": 2.0938735427038325e-09
+    },
+    {
+      "cell": "C/digits",
+      "seed": 11002,
+      "rank": 11,
+      "k": 9,
+      "event_key": "105f7de6990cb25f1bda74d5509d5280f8fa7f8081e626cc5b6bfe9ac2fb6d8f",
+      "eta": 0.005524418432762853,
+      "candidate_eta": 0.005524418431806474,
+      "abs_eta_difference": 9.563790731581534e-13,
+      "relative_signed_error": 4.972501621237083e-09
+    },
+    {
+      "cell": "C/digits",
+      "seed": 11003,
+      "rank": 5,
+      "k": 15,
+      "event_key": "30dd544723bfd9aea77c0d662c4ace3957a71bb505b29e39ce5afd71a9d7df47",
+      "eta": 0.10113759998851996,
+      "candidate_eta": 0.10113759999738134,
+      "abs_eta_difference": 8.861383848923765e-12,
+      "relative_signed_error": 3.036653779617773e-09
+    },
+    {
+      "cell": "C/fashion_mnist",
+      "seed": 12003,
+      "rank": 10,
+      "k": 8,
+      "event_key": "ddc11b4b6fe37b22fba508301ecbcffa83a00f268e68853c1500295df506e77c",
+      "eta": 0.03390739165850176,
+      "candidate_eta": 0.0339073916639944,
+      "abs_eta_difference": 5.4926410641975565e-12,
+      "relative_signed_error": 2.6320161119845366e-09
+    }
+  ]
+}

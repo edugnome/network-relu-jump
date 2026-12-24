@@ -1,0 +1,24 @@
+{
+  "title": "Межслойный блок гессиана при смене состояния одного нейрона ReLU",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Bolshim, Maxim",
+      "affiliation": "ITMO University",
+      "orcid": "0009-0009-3037-9852"
+    },
+    {
+      "name": "Kugaevskikh, Alexander",
+      "affiliation": "ITMO University",
+      "orcid": "0000-0002-6676-0518"
+    }
+  ],
+  "description": "Code and measurements for the cross-layer loss Hessian at a ReLU switch. The comparison of matrix and directional approximation errors covers 324 events in 27 runs on digits, Fashion-MNIST and KMNIST. The separate diagnostic series includes all 1,300 checkpoints from 20 runs, transformed test panels and measurement files.",
+  "keywords": [
+    "Hessian",
+    "ReLU",
+    "mixed derivatives",
+    "Gauss–Newton approximation"
+  ],
+  "license": "apache-2.0"
+}

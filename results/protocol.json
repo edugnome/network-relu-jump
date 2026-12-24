@@ -1,0 +1,144 @@
+{
+  "version": "S1-v5",
+  "event_salts": {
+    "1": "relu-jump-confirm-draft-v1",
+    "2": "hesse-relu-v2-coverage-calibration-01",
+    "3": "hesse-relu-v2-coverage-calibration-01"
+  },
+  "panel_salts": {
+    "digits/test": "relu-jump-v2-preflight-panel-01",
+    "fashion_mnist/test": "relu-jump-v2-preflight-panel-01",
+    "kmnist/test": "relu-jump-v2-preflight-panel-01"
+  },
+  "search": {
+    "time_atol": 1e-12,
+    "value_atol": 1e-12,
+    "probe_levels": 3
+  },
+  "input_digest_by_dataset": {
+    "digits/test": {
+      "digits-split-v1.json": "4423325ed4c00cd4504d8e4072dc867502a823391f2fbd3e480a7c2e40a125bc",
+      "digits.csv.gz": [
+        "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+        "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      ]
+    },
+    "fashion_mnist/test": {
+      "t10k-images-idx3-ubyte.gz": [
+        "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+        "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b"
+      ],
+      "t10k-labels-idx1-ubyte.gz": [
+        "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5",
+        "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+      ],
+      "train-images-idx3-ubyte.gz": [
+        "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+        "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888"
+      ],
+      "train-labels-idx1-ubyte.gz": [
+        "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+        "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9"
+      ]
+    },
+    "kmnist/test": {
+      "t10k-images-idx3-ubyte.gz": [
+        "edd7a857845ad6bb1d0ba43fe7e794d164fe2dce499a1694695a792adfac43c5",
+        "76fbd229ce87db80dd281af5e6670de4ad0e42fb30a7bd643972994c47c1f42e"
+      ],
+      "t10k-labels-idx1-ubyte.gz": [
+        "20bb9a0ef54c7db3efc55a92eef5582c109615df22683c380526788f98e42a1c",
+        "a11dc742be8e781a40a92f53d6a4957e7b7d36df2faa097659131ebfd8fd60c6"
+      ],
+      "train-images-idx3-ubyte.gz": [
+        "51467d22d8cc72929e2a028a0428f2086b092bb31cfb79c69cc0a90ce135fde4",
+        "7112ba9ec422d98de4885262d4a4dff14cc4fefb81c11ace8bf563a8255df5c3"
+      ],
+      "train-labels-idx1-ubyte.gz": [
+        "e38f9ebcd0f3ebcdec7fc8eabdcdaef93bb0df8ea12bee65224341c8183d8e17",
+        "2a16eeae62da984b8bd24fa32e31d47291f01dac3fe84d5594f304f71e7d374b"
+      ]
+    }
+  },
+  "runtime": {
+    "python_version": "3.12.14",
+    "torch_version": "2.12.0+cu130",
+    "dtype": "float64",
+    "device": "cpu",
+    "num_threads": 1
+  },
+  "training": {
+    "optimizer": "Adam",
+    "loss": "cross_entropy",
+    "learning_rate": 0.01,
+    "batch_size": 96,
+    "epochs": 30,
+    "normalization": "none",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "amsgrad": false,
+    "foreach": false,
+    "fused": false,
+    "last_partial_batch": true,
+    "batch_permutation": "torch.randperm, independent CPU generator manually seeded with training seed",
+    "initialization": "three torch.nn.Linear instances in order, dtype=float64, default reset_parameters, manual_seed before construction",
+    "threads": 1
+  },
+  "replays": {
+    "2": [
+      "A-digits-11001",
+      "A-fashion_mnist-12001",
+      "B-digits-11001",
+      "B-fashion_mnist-12001"
+    ],
+    "3": [
+      "A-kmnist-13001",
+      "B-kmnist-13001",
+      "C-digits-11001",
+      "C-fashion_mnist-12001",
+      "C-kmnist-13001"
+    ]
+  },
+  "source_observations_sha256": "965a2ee3f26fa89f253fcfe3d66a369f34017fed61d37a1668cd7b07cea92e5c",
+  "probe_rule": "r0=min(t,1-t); ri=r(i-1)/2; check t-ri and t+ri, i=1,2,3, with t the nearest binary64 root",
+  "c_skip": "fourth Linear(64,10,bias=False,dtype=float64) drawn after the three layers",
+  "response": {
+    "scope": "retrospective",
+    "series": [
+      2,
+      3
+    ],
+    "parent_archive_sha256": "36d1f509506b217d713df23e03ff45505c85176151e02beb90d99a3523876578",
+    "step": "post-minus-pre, including second-layer biases",
+    "relative_width_limit": 1e-06,
+    "orientation": "active-minus-inactive"
+  },
+  "controls": {
+    "scope": "retrospective",
+    "series": [
+      2,
+      3
+    ],
+    "samples_per_half": 8192,
+    "halves": 2,
+    "seed_prefix": "direction-check-20261218",
+    "other_steps": 63,
+    "methods": [
+      "sphere",
+      "normal",
+      "row",
+      "other"
+    ],
+    "parent_archive_sha256": "c309c7b0b26c3575b96a35e3400f8676c759cacc6b513f35ff0f52243b6bf614"
+  },
+  "parent_archive_sha256": "de1c0e13c29be8fbb433e843ca57254c81157fb064f124f1ca1403450c6a8ef6",
+  "series1_diagnostic": {
+    "scope": "post_hoc",
+    "replaces_original": false,
+    "sha256": "e0d5d0b56ec1fe96f711365df23539040d41f249ddb6e6ee1f23f0d87bce5a08"
+  }
+}

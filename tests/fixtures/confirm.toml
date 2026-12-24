@@ -1,0 +1,91 @@
+phase = "confirm"
+protocol_status = "fixed"
+run_enabled = false
+dtype = "float64"
+device = "cpu"
+require_local_data_sha256 = true
+input_registry = "data/protocol-inputs.json"
+input_registry_sha256 = "53599718efe96d447a2e9b580b87a3845b3c38208b9b4883da3b35a8faac47e3"
+
+[search]
+time_atol = 1e-12
+value_atol = 1e-12
+probe_levels = 3
+
+[measurement]
+matrix_atol = 1e-9
+matrix_rtol = 1e-7
+svd_atol = 1e-9
+svd_rtol = 1e-7
+rank_atol = 1e-10
+rank_rtol = 1e-8
+denominator_atol = 1e-10
+denominator_rtol = 1e-8
+
+[training]
+optimizer = "Adam"
+loss = "cross_entropy"
+learning_rate = 0.01
+batch_size = 96
+epochs = 30
+normalization = "none"
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay = 0.0
+amsgrad = false
+foreach = false
+fused = false
+last_partial_batch = true
+batch_permutation = "torch.randperm, independent CPU generator manually seeded with training seed"
+initialization = "three torch.nn.Linear instances in order, dtype=float64, default reset_parameters, manual_seed before construction"
+threads = 1
+
+[cohorts.digits]
+role = "primary"
+event_dataset = "digits"
+event_split = "test"
+example_id = "original_csv_row_0_based"
+widths = [64, 12, 8, 10]
+split = "stratified"
+train_fraction = 0.75
+split_seed = 17
+ordered_split = "data/digits-split.json"
+ordered_split_sha256 = "4423325ed4c00cd4504d8e4072dc867502a823391f2fbd3e480a7c2e40a125bc"
+preprocess = "divide_csv_features_by_16_in_float64"
+seeds = [101, 102, 103, 104, 105, 106, 107, 108, 109, 110]
+
+[cohorts.fashion_mnist]
+role = "replication"
+event_dataset = "fashion_mnist"
+event_split = "test"
+example_id = "original_test_idx_row_0_based"
+widths = [64, 24, 16, 10]
+split = "official"
+preprocess = "divide_by_255_in_float64_then_adaptive_average_pool_28x28_to_8x8"
+seeds = [201, 202, 203, 204, 205, 206, 207, 208, 209, 210]
+
+[selection]
+after_complete_epochs = 20
+consecutive_updates = 64
+first_test_examples = 32
+max_per_seed = 12
+hash_salt = "relu-jump-confirm-draft-v1"
+rank = "sha256(utf8_salt || 0x00 || event_key_bytes)"
+replace_missing = false
+golden_vector = "fixtures/selection-golden.json"
+golden_sha256 = "96ab13c234a25fdeaa2bb20d89657d1356352c6b3219481956472a2d9d223594"
+
+[h1]
+operator = "full_augmented_uv"
+ratio = "fro(delta_H - delta_G) / fro(delta_H)"
+denominator_scale = "max(fro(H_active), fro(H_inactive))"
+zero_denominator = "undefined"
+subthreshold_denominator = "unresolved"
+clip_above_one = false
+add_epsilon = false
+seed_statistic = "median_of_measurable_eligible_events"
+threshold = 0.10
+comparison = "strictly_greater"
+minimum_positive_seeds = 9
+seeds_per_cohort = 10
+missing_seed_median = "insufficient_data"

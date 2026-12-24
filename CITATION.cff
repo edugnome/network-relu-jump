@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Для ссылки на программу и данные используйте приведённые ниже сведения."
+type: software
+license: Apache-2.0
+title: "Межслойный блок гессиана при смене состояния одного нейрона ReLU"
+authors:
+  - family-names: Bolshim
+    given-names: Maxim
+    affiliation: ITMO University
+    orcid: https://orcid.org/0009-0009-3037-9852
+  - family-names: Kugaevskikh
+    given-names: Alexander
+    affiliation: ITMO University
+    orcid: https://orcid.org/0000-0002-6676-0518
+abstract: >-
+  Code and data for studying the difference of one-sided cross-layer loss Hessian
+  blocks at a single ReLU switch. The experiments compare the generalized
+  Gauss–Newton approximation for the matrix and for its action along a training step.
+keywords:
+  - neural networks
+  - ReLU
+  - Hessian
+  - generalized Gauss–Newton
+  - mixed derivatives

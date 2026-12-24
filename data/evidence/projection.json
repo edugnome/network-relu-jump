@@ -1,0 +1,422 @@
+{
+  "label": "диагностика post hoc",
+  "rule": "first up to 2 per archive-availability stratum per seed, in saved selection_rank order; law.jsonl only, before AD",
+  "binding": "a2d563c47e9297ac9ddc7885bbf89f2b4bbf543e0928316064d39d709de25075",
+  "validated_receipt_sha256": "282c967a98f102b242a89ffc0f13cf6edcbcbe271d5f67a0ba09d9a48525e96a",
+  "seed_manifests": {
+    "digits-101": "8c03fc580b7338e702ad85e1ccf29cf2ee5d168ec82b4eb3c180381574e43806",
+    "digits-102": "13ce052cdf0938870fddcec63a0fde922bd053ba8cf21b8006124f9959e62fac",
+    "digits-103": "a6c446ef6679f5d52c1eb3ff8829108039b8c413b2bd20886707cc8159617490",
+    "digits-104": "e7b90f22108eb4dee27fd999fe2932e47024dc08a300ceffd8ca8f2f24722004",
+    "digits-105": "01d4015f1121d4c6cac1d9c6a72099117177d62f47d2ba0800ae0eef6fb7f5d8",
+    "digits-106": "276d6eef05e3c2e94b60fd1bac20e54f2a17a8c194fbc2ee26f36df1f792b2c9",
+    "digits-107": "c460c531cc3a9c09c94ee28c1d6bf3774edf0ca171b49db0fb4c4719ff833d3c",
+    "digits-108": "8eb2ecc77c80ae4b8b459e77325fcd8e5b86b17b99085e03ed2b79f8803427a2",
+    "digits-109": "190187622a8e71a594a9e79c090a37df00dcf410cc7dc62cfb276b6b87d877f3",
+    "digits-110": "8e8ca0ebeec8df4d60e33706738839684f820d8cf02fd9ba6917b3e67ef32d11",
+    "fashion_mnist-201": "b335894d508d76275244b1077667342498d066db73530e956da7916726925c4c",
+    "fashion_mnist-202": "5ef27b0292fc2b118cfd4a86054a78af9e2ce0eab20403870bbf665aa9e5f52b",
+    "fashion_mnist-203": "0817f799153d03a91f57e5ee820b6dc95cecb6bbb38a51802980f09976ce469c",
+    "fashion_mnist-204": "7353a9f421a64fdfaac91cb32e331eb63c4c18fcc981ca14a7e02064b7616aa4",
+    "fashion_mnist-205": "45a4b30988c0fe2d25fb164ed698c0fa9ce07fa614d67b25a8b84ce4e8b8f20f",
+    "fashion_mnist-206": "d218adae58de06bc392d26e93a0ff539d207011c4c44a266ea53be37c20b6aca",
+    "fashion_mnist-207": "8afcfd8bc34d9a868d82378d32f14249c3678eb94a348a27d60e47d6d6446ab3",
+    "fashion_mnist-208": "0e2c30759dd79631436db4f14576d8e75ba713a5ccc338fef310384590cdd6b1",
+    "fashion_mnist-209": "1e5c367ea7c39811128e8b9514861ff83efb99143cbb2047f08c8611ade43fc5",
+    "fashion_mnist-210": "897de357c03169174aed3adada83f34ebf54f7fea2f9c88f621659fe11e6d782"
+  },
+  "events": [
+    {
+      "cohort": "digits",
+      "seed": 101,
+      "selection_rank": 1,
+      "group": "measured",
+      "event_key": "9018a4cb2c532e4770ca7204cf0ce5937f44053d77c171c4036e647b514befd3"
+    },
+    {
+      "cohort": "digits",
+      "seed": 101,
+      "selection_rank": 2,
+      "group": "measured",
+      "event_key": "ec4d69d1713da231b371e5625137d4bf12b8204d61d7c208952ce254f9141608"
+    },
+    {
+      "cohort": "digits",
+      "seed": 101,
+      "selection_rank": 3,
+      "group": "rejected",
+      "event_key": "50dde925e59aa7cecf0983d00243d998551e7db2bb3ff9dec6e5415181d9cc7f"
+    },
+    {
+      "cohort": "digits",
+      "seed": 101,
+      "selection_rank": 9,
+      "group": "rejected",
+      "event_key": "e174ee9c13cfaa8ecbd65784247b5cc4792dc56b95f19d2aca05ff08a48a7dbb"
+    },
+    {
+      "cohort": "digits",
+      "seed": 102,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "94c8119cb6ce99322981288a5319d1a9f08b413d9f43259a4d85c479480b1bc3"
+    },
+    {
+      "cohort": "digits",
+      "seed": 102,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "4630c108bd8732f16b2923e807ccc45635ff9d6e895146138f36d6ad6ab8cb8b"
+    },
+    {
+      "cohort": "digits",
+      "seed": 103,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "50eb7eb212b3a2cb95ad6e5362e785b465587d49fc8fdc84bbdd0e4be22b9bac"
+    },
+    {
+      "cohort": "digits",
+      "seed": 103,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "df32378debfa0051fae9aaa2e81d2c0a70c8d9eee085a8c17e57ebd56ba5129f"
+    },
+    {
+      "cohort": "digits",
+      "seed": 104,
+      "selection_rank": 1,
+      "group": "measured",
+      "event_key": "c0b514c172e2f2b7211ce3d5d4def75b5424b0e026a5c1edcf767bbbcc4eac83"
+    },
+    {
+      "cohort": "digits",
+      "seed": 104,
+      "selection_rank": 2,
+      "group": "measured",
+      "event_key": "bdc109dfac0638915ad170700e2dc19be8c06a8113afa4b69185193af98b23ee"
+    },
+    {
+      "cohort": "digits",
+      "seed": 104,
+      "selection_rank": 4,
+      "group": "rejected",
+      "event_key": "290897abf12b7495367c73a469857540f0a47cebb958d5e7b7f637ea82d25e79"
+    },
+    {
+      "cohort": "digits",
+      "seed": 105,
+      "selection_rank": 1,
+      "group": "measured",
+      "event_key": "04995698aba724206273b08d3bbc3262a8b4af736db01a3ee256c1c1170176ec"
+    },
+    {
+      "cohort": "digits",
+      "seed": 105,
+      "selection_rank": 2,
+      "group": "measured",
+      "event_key": "59ee0ae44923044612972f148da639e0c95163c28606d3a7c9cfc01998455e2a"
+    },
+    {
+      "cohort": "digits",
+      "seed": 105,
+      "selection_rank": 9,
+      "group": "rejected",
+      "event_key": "09ecbdb178c7f7b3314caf77b9c09d4c805518c83b97b86d7053d8d7a81db166"
+    },
+    {
+      "cohort": "digits",
+      "seed": 105,
+      "selection_rank": 10,
+      "group": "rejected",
+      "event_key": "7e04976fec8add64271b7c1d08ea52207e7d7da68ed729dcf9670e1a19acb516"
+    },
+    {
+      "cohort": "digits",
+      "seed": 106,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "12ff4e8daea90a6bad435aaff546eff31dde9c1ea3af7f60f830289c43e3bc8e"
+    },
+    {
+      "cohort": "digits",
+      "seed": 106,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "aa8d37123fdbf13a66fa8e0136eb2951ca9e78d85da92a52a3a754bc3bdcdd88"
+    },
+    {
+      "cohort": "digits",
+      "seed": 107,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "94fa0030f789c70a8c35afae59b5dc89106b020779807032f07c917d1887606e"
+    },
+    {
+      "cohort": "digits",
+      "seed": 107,
+      "selection_rank": 2,
+      "group": "measured",
+      "event_key": "7c88dfcaf540e925e7385cdafccd8a12514206414199a42041af659b0ea588ab"
+    },
+    {
+      "cohort": "digits",
+      "seed": 107,
+      "selection_rank": 3,
+      "group": "measured",
+      "event_key": "7ae5fd46b90866c0b337598acfdb48693f371fc6dda43480a685f51f30a76069"
+    },
+    {
+      "cohort": "digits",
+      "seed": 107,
+      "selection_rank": 4,
+      "group": "rejected",
+      "event_key": "235e35348727271cb1d691e77e4672887072964c481a0256bf22f7de9e64c57c"
+    },
+    {
+      "cohort": "digits",
+      "seed": 108,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "6713edf839a952e41da37dbf40a2ca80244a5a0abedf25b2c28cf6cf3a863308"
+    },
+    {
+      "cohort": "digits",
+      "seed": 108,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "6f832722b2f777e392f42c24eb9208dc9ee5b1b1897350a3034ca26bb57ea050"
+    },
+    {
+      "cohort": "digits",
+      "seed": 108,
+      "selection_rank": 12,
+      "group": "measured",
+      "event_key": "9ecc5ac5dab06d7263a9063fe958752aa1aa7e440fb504bab03eff6f2ec62958"
+    },
+    {
+      "cohort": "digits",
+      "seed": 109,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "89343ac9a53c7ad7a4494ce65fc0bee337e4dddb109e50ac7f9f9a0cc2118bbd"
+    },
+    {
+      "cohort": "digits",
+      "seed": 109,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "087ba57ebcdf1be9f302372c811df5d19ceb2193cc1e74863819bba18b5647e0"
+    },
+    {
+      "cohort": "digits",
+      "seed": 110,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "d77d90f53bc959d6b955ba6efc57ad8ac6fc1dd7085ec5dc798d3431e820ae64"
+    },
+    {
+      "cohort": "digits",
+      "seed": 110,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "bba3684a2870a88dc976a8678ab42eef43273f0dacbc5dd8447566428dbf9e79"
+    },
+    {
+      "cohort": "digits",
+      "seed": 110,
+      "selection_rank": 5,
+      "group": "measured",
+      "event_key": "6ba59c49c06adad94733e020c91ef79fbe30f9d845e6252b529722429e7746ff"
+    },
+    {
+      "cohort": "digits",
+      "seed": 110,
+      "selection_rank": 7,
+      "group": "measured",
+      "event_key": "b7012bf448852f66685cd01343171589148b8f33839da7edbb22fd547b16f345"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 201,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "0f4c60043d0dd664f8bc37947dd333a749ebeac20464435d928689fd4811963e"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 201,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "d33d7ad3cf82e0bba2901c970088ad6ad6839cb8e67f8c6c90a9886ea42eb2d3"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 202,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "f11fe8f9c2f26e105e9783a8d8decba1bc8d5b761663a6ae7bf4d6340e515673"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 202,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "67506d5c32caf702d941e5cda86fa79175acfceca0be2cbc169f7a88a5c376dd"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 202,
+      "selection_rank": 5,
+      "group": "measured",
+      "event_key": "7f7a47dd2b0b6733b11b71495a902fa102543984782bdd8e8f0f051beda6371c"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 203,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "cb6bc8bae0f55314356111e612c1894bfe8aeba7b5408205abf0da0e232e6b53"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 203,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "eaeade28226b63b858c30dfabe427b7049e334b52cd59b9872d26d2c7bef0ae3"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 204,
+      "selection_rank": 1,
+      "group": "measured",
+      "event_key": "940eae6273711d5f5b423a08d52cb456e90d292145f8fd0706b788d306dbc93f"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 204,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "c66cbccfe29e633f9723772e38143ed3cc2fc0228d780efa008e8e17147a726d"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 204,
+      "selection_rank": 3,
+      "group": "rejected",
+      "event_key": "82add0c3efccd1946e463a327a457ed686e1e54866728e6cad56d85b2403aceb"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 205,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "3c9ddc2a575ced16b44ded44a0518a6e05e6b838f48893504ee97576b343c963"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 205,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "7fb7819c891df72246f32613bc0dcb14abce17569ecd3cbd2d6157353ef9dcff"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 205,
+      "selection_rank": 9,
+      "group": "measured",
+      "event_key": "7e5586cff236dc151c7be02ad00ae8a41b7afb86f21c16b63d60a738dc587b9b"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 206,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "020b16bcc0251f0c9e5a6e936dd0830814f528476fb65506391d61ce246b024b"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 206,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "b3cc1971dc3d6bf463618bfb203645dade894df5ffd95e7892179c077156fbd5"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 207,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "cae3a19a52ae48da157e94f6dd59e99088f32b8731de3a70c88af98292faf913"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 207,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "041c304485bdcb69667d77e05c061663743c3de93359b083b1571e4af69df16e"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 208,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "3cad2cbb702ea40db6271c2303ae84575a0608408fc9a7e4f34357fca0790430"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 208,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "4f5f3d1eda31f295c75d6d1d90e43a575408e86557706271c0dccb43483edbba"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 208,
+      "selection_rank": 5,
+      "group": "measured",
+      "event_key": "4fc2bb124c674974dedcdcfea4ffb6d9db0c613ce427e35e98589f023211be55"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 209,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "e0b3e011970e4a764eac94ff066d3816709f923323a4ce72715b68925fa335b5"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 209,
+      "selection_rank": 2,
+      "group": "measured",
+      "event_key": "8b139e21dfade5cdd11fc16933a6ac0de0d4935efff62dbad149c631a9d1d469"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 209,
+      "selection_rank": 3,
+      "group": "rejected",
+      "event_key": "09cc8e00d3b29c8f5a376ff539f114b311b0ae081dc3400587b02c6fc91ddaaa"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 209,
+      "selection_rank": 6,
+      "group": "measured",
+      "event_key": "26ac2c2fb3b94c652a46fd02e7d0274a325216fe4b73eea8aed3d42073e691b7"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 210,
+      "selection_rank": 1,
+      "group": "rejected",
+      "event_key": "98a7ec803cdb818548d029069f5fd92b80a7dfd2764cc71dde81921074a11251"
+    },
+    {
+      "cohort": "fashion_mnist",
+      "seed": 210,
+      "selection_rank": 2,
+      "group": "rejected",
+      "event_key": "d8f933ccffd7ff10848ea9093a390475782a507a7979430ab7bb0531cc588a9d"
+    }
+  ]
+}
